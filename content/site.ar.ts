@@ -71,11 +71,10 @@ export const siteContentAr: SiteContent = {
       logoAlt: "رسوخ",
       line: "واجهت العوائق نفسها في كل منصة دورات درّست عليها، فبنيت منصتي الخاصة. بدأت مشروعًا صغيرًا وظلّت تتحسن إصدارًا بعد إصدار حتى صارت منصة متكاملة تلبي الاحتياج: ثنائية اللغة (عربي/إنجليزي)، ومدفوعات، وبث فيديو، وهي تعمل وقيد الاستخدام اليوم.",
       preview: {
-        src: "/media/rusokh-home.jpg",
-        alt: "الصفحة الرئيسية لمنصة رسوخ بالعربية: عنوان شرح المقررات الجامعية بجانب بطاقة مقرر تصميم المنطق الرقمي.",
-        caption: "rusokh.com، الصفحة الرئيسية بالعربية مع بطاقة مقرر.",
+        src: "/media/rusokh-home-2026-11.jpg",
+        alt: "الصفحة الرئيسية لمنصة رسوخ بالعربية: العنوان الرئيسي وأزرار المقررات بجانب بطاقة مقرر تصميم المنطق الرقمي وجهاز لوحي يعرض درسًا.",
         width: 1440,
-        height: 521
+        height: 830
       },
       href: "https://rusokh.com",
       cta: "زيارة rusokh.com",
@@ -263,11 +262,10 @@ export const siteContentAr: SiteContent = {
         ],
         media: [
           {
-            src: "/media/noon/mcit-student-entry.jpg",
-            alt: "شاشة دخول عربية لورشة الذكاء الاصطناعي لدى Noon Academy، بحقل فارغ لرمز الفصل ورسم لمعلم وطلاب.",
-            caption: "شاشة دخول الطالب إلى منصة MCIT × Noon لتعلم الذكاء الاصطناعي.",
-            width: 1053,
-            height: 709
+            src: "/media/noon/mcit-student-entry-2026-11.jpg",
+            alt: "شاشة دخول عربية لورشة الذكاء الاصطناعي لدى Noon Academy: العنوان الرئيسي وحقل فارغ لرمز الحصة ورسم لمعلم وطلاب.",
+            width: 1440,
+            height: 900
           },
           {
             src: "/media/noon/mcit-prompt-elements.jpg",

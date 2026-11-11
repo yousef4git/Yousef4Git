@@ -12,7 +12,7 @@ const LINKEDIN = "https://linkedin.com/in/yousefalshuwayi";
 export type Media = {
   src: string;
   alt: string;
-  caption: string;
+  caption?: string;
   width: number;
   height: number;
 };
@@ -189,11 +189,10 @@ const noonProjects: readonly NoonProject[] = [
     links: [{ label: "Visit noonai.noon.edu.sa", href: "https://noonai.noon.edu.sa/" }],
     media: [
       {
-        src: "/media/noon/mcit-student-entry.jpg",
-        alt: "Arabic entry screen for Noon's student AI workshop, with a blank class-code field and a teacher-and-students illustration.",
-        caption: "Student entry screen for the MCIT × Noon AI learning platform.",
-        width: 1053,
-        height: 709,
+        src: "/media/noon/mcit-student-entry-2026-11.jpg",
+        alt: "Arabic entry screen for Noon's student AI workshop: the headline, a blank class-code field and a teacher-and-students illustration.",
+        width: 1440,
+        height: 900,
       },
       {
         src: "/media/noon/mcit-prompt-elements.jpg",
@@ -389,11 +388,10 @@ const work: readonly WorkRow[] = [
     logoAlt: "Rusokh",
     line: "I hit the same walls on every course platform I taught on, so I built my own. It started as a small project and kept improving, release after release, until it became a full platform that serves the need: bilingual (Arabic/English), payments, video delivery, live and in use today.",
     preview: {
-      src: "/media/rusokh-home.jpg",
-      alt: "The Rusokh homepage in Arabic: the course catalogue headline beside a Digital Logic Design course card.",
-      caption: "rusokh.com, the Arabic homepage with a course card.",
+      src: "/media/rusokh-home-2026-11.jpg",
+      alt: "The Rusokh homepage in Arabic: the hero headline and course buttons beside a Digital Logic Design course card and a tablet showing a lesson.",
       width: 1440,
-      height: 521,
+      height: 830,
     },
     href: "https://rusokh.com",
     cta: "Visit rusokh.com",

@@ -82,7 +82,7 @@ describe("arabic content", () => {
       for (const w of p.work) expect(w).toMatch(ARABIC);
       for (const m of p.media) {
         expect(m.alt).toMatch(ARABIC);
-        expect(m.caption).toMatch(ARABIC);
+        if (m.caption !== undefined) expect(m.caption).toMatch(ARABIC);
       }
     }
     for (const id of ["aws", "cdmp", "apple", "sda", "mckinsey"] as const) {

@@ -28,7 +28,9 @@ export default function Frame({
           sizes={sizes}
         />
       </div>
-      <figcaption className="mt-3 text-xs leading-relaxed text-stone">{media.caption}</figcaption>
+      {media.caption && (
+        <figcaption className="mt-3 text-xs leading-relaxed text-stone">{media.caption}</figcaption>
+      )}
     </figure>
   );
 }

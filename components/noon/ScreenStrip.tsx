@@ -62,9 +62,11 @@ export default function ScreenStrip({ media, label }: { media: readonly Media[];
                   loading={near || i < 2 ? "eager" : "lazy"}
                 />
               </div>
-              <figcaption dir="auto" className="mt-3 w-min min-w-full text-xs leading-relaxed text-stone">
-                {m.caption}
-              </figcaption>
+              {m.caption && (
+                <figcaption dir="auto" className="mt-3 w-min min-w-full text-xs leading-relaxed text-stone">
+                  {m.caption}
+                </figcaption>
+              )}
             </figure>
           </li>
         ))}

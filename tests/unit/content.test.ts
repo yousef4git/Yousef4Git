@@ -70,12 +70,12 @@ describe("noon content", () => {
     expect(workSection.noonContext).toBe("Built at Noon Academy");
   });
 
-  it("points every media entry at a shipped file with alt text and a caption", () => {
+  it("points every media entry at a shipped file with alt text and any caption it has", () => {
     for (const p of noon.projects) {
       for (const m of p.media) {
         expect(existsSync(path.join(process.cwd(), "public", m.src)), m.src).toBe(true);
         expect(m.alt.length).toBeGreaterThan(10);
-        expect(m.caption.length).toBeGreaterThan(10);
+        if (m.caption !== undefined) expect(m.caption.length).toBeGreaterThan(10);
         expect(m.width).toBeGreaterThan(0);
         expect(m.height).toBeGreaterThan(0);
       }
