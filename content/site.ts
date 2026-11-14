@@ -388,7 +388,7 @@ const work: readonly WorkRow[] = [
     logoAlt: "Rusokh",
     line: "I hit the same walls on every course platform I taught on, so I built my own. It started as a small project and kept improving, release after release, until it became a full platform that serves the need: bilingual (Arabic/English), payments, video delivery, live and in use today.",
     preview: {
-      src: "/media/rusokh-home-2026-11.jpg",
+      src: "/media/rusokh-home-2026-11-13.jpg",
       alt: "The Rusokh homepage in Arabic: the hero headline and course buttons beside a Digital Logic Design course card and a tablet showing a lesson.",
       width: 1440,
       height: 830,
