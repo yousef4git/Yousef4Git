@@ -37,7 +37,7 @@
       "dates": "Jan 2026 - Present",
       "bullets": [
         {
-          "text": "Built and launched a live learning platform where instructors publish their courses, with payments and video delivery (Next.js).",
+          "text": "Built and launched a live learning platform where instructors publish their courses, with payments and video delivery.",
           "links": [{ "text": "live learning platform", "href": "https://rusokh.com" }]
         },
         { "text": "Signed contracts with multiple instructors in different fields, reaching 3,000+ students in total." }

@@ -108,7 +108,7 @@ Communications and Information Technology and supported by Replit.
   same walls on every platform I taught on. It started as a small project and
   kept improving, release after release. Today it is a live platform where
   multiple instructors in different fields publish their courses, with payments
-  and video delivery, built on Next.js, and 3,000+ students in total.
+  and video delivery, and 3,000+ students in total.
   I signed contracts with the instructors who teach on it.
 - Built Trayath in Apple's AI program (selected 1 of 66), an assistant for
   day-to-day financial decisions.
