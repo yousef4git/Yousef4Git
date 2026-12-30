@@ -436,7 +436,7 @@ export const siteContent = {
   url: "https://youusef.com",
   // The broad professional scope. The formal job title stays in hero.currentRole,
   // the Experience row, the metadata and the structured data, as a fact.
-  role: "AI Systems Engineer · Educator",
+  role: "AI Engineer · Educator",
   tagline: "I build AI systems and digital products, from the first requirement to launch and handover.",
   about: {
     title: "About",
@@ -659,13 +659,13 @@ export const siteContent = {
   // Page metadata and the social card's lines. The broader identity lives
   // here; the formal job title stays in the Person record (lib/jsonld.ts).
   meta: {
-    title: "Yousef Alshuwayi · AI Systems Engineer & Educator",
+    title: "Yousef Alshuwayi · AI Engineer & Educator",
     description:
-      "AI systems engineer and educator. Explore my AI platforms, operational software, Rusokh, teaching and work at Noon Academy.",
+      "AI engineer and educator. Explore my AI platforms, operational software, Rusokh, teaching and work at Noon Academy.",
     ogLocale: "en_US",
     og: {
-      alt: "Yousef Alshuwayi · AI Systems Engineer & Educator",
-      line2: "AI SYSTEMS ENGINEER · EDUCATOR",
+      alt: "Yousef Alshuwayi · AI Engineer & Educator",
+      line2: "AI ENGINEER · EDUCATOR",
       line3: "AI systems. Digital products. Hands-on delivery.",
       line4: "youusef.com · Riyadh, Saudi Arabia",
     },

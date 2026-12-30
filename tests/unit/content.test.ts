@@ -201,7 +201,7 @@ describe("voice", () => {
     expect(siteContent.yax.bridge).not.toMatch(/forward deploy/i);
   });
   it("leads with the broader identity and keeps the formal title as a fact", () => {
-    expect(siteContent.role).toBe("AI Systems Engineer · Educator");
+    expect(siteContent.role).toBe("AI Engineer · Educator");
     expect(siteContent.hero.currentRole).toBe("Founder of Rusokh. Previously AI Systems Engineer at Noon Academy.");
     expect(siteContent.noon.meta).toBe("AI Systems Engineer, Central Operations, June 2026 to December 2026");
   });
