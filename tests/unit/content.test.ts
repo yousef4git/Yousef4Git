@@ -209,6 +209,11 @@ describe("voice", () => {
       expect(c.about.paragraphs).toHaveLength(3);
       for (const p of c.about.paragraphs) expect(p.trim().length).toBeGreaterThan(40);
     }
+    for (const c of [siteContent, siteContentAr]) {
+      for (const id of ["aws-saa", "aws", "cdmp"] as const) {
+        expect(c.about.paragraphs[0], id).toContain(c.credentials.list.find((x) => x.id === id)!.name);
+      }
+    }
     expect(siteContent.about.title).toBe("About");
     expect(siteContentAr.about.title).toBe("نبذة عني");
   });

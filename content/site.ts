@@ -439,7 +439,7 @@ export const siteContent = {
   about: {
     title: "About",
     paragraphs: [
-      "I'm an AI engineer, AWS Certified Solutions Architect and AWS Certified AI Business Strategist. I design and deliver complete platforms, from architecture to launch and handover.",
+      "I'm an AI engineer, AWS Certified Solutions Architect, AWS Certified AI Business Strategist and Certified Data Management Professional (CDMP). I design and deliver complete platforms, from architecture to launch and handover.",
       "At Noon Academy I built a training platform covering the full trainee journey, now run by the training team without routine engineering support. I also delivered an HR integration that keeps employee records aligned with daily operations, with zero errors at go-live, and the MCIT × Noon generative AI learning platform.",
       "I founded Rusokh, a live platform where instructors publish their courses, with 3,000+ students in total. Now I want to build products for more clients, in different sectors.",
     ],

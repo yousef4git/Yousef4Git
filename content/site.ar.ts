@@ -14,7 +14,7 @@ export const siteContentAr: SiteContent = {
   about: {
     title: "نبذة عني",
     paragraphs: [
-      "مهندس ذكاء اصطناعي، حاصل على شهادتي AWS Certified Solutions Architect وAWS Certified AI Business Strategist. أصمم منصات متكاملة وأسلّمها، من المعمارية إلى الإطلاق والتسليم.",
+      "مهندس ذكاء اصطناعي، حاصل على شهادات AWS Certified Solutions Architect وAWS Certified AI Business Strategist وCertified Data Management Professional (CDMP). أصمم منصات متكاملة وأسلّمها، من المعمارية إلى الإطلاق والتسليم.",
       "في Noon Academy بنيت منصة تدريب تغطي رحلة المتدرب كاملة، ويشغّلها فريق التدريب اليوم دون دعم هندسي روتيني. وسلّمت تكاملًا يُبقي سجلات الموظفين متوافقة مع العمليات اليومية، دون أخطاء عند الإطلاق، ومنصة MCIT × Noon لتعلم الذكاء الاصطناعي التوليدي.",
       "أسست رسوخ، وهي منصة تعمل اليوم ينشر فيها الشارحون مقرراتهم، ويتجاوز مجموع طلابها 3,000 طالب وطالبة. وأرغب الآن في بناء منتجات لعملاء أكثر في قطاعات مختلفة.",
     ],
