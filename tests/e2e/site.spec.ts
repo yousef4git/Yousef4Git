@@ -183,8 +183,14 @@ test("Selected work shows Rusokh and two attributed Noon cases, each case folded
     await expect(article).toContainText(p.summary);
     await expect(await fold(page, id)).not.toHaveAttribute("open", "");
   }
-  // The full case is in the HTML, just folded: the strip's eight screens exist.
-  await expect(work.locator("article#noon-mcit-genai [data-strip] li")).toHaveCount(8);
+  // The full case is in the HTML, just folded: the strip's seven screens exist.
+  await expect(work.locator("article#noon-mcit-genai [data-strip] li")).toHaveCount(7);
+  // The ceremony photo sits beside the preview at the same height, unfolded.
+  const pair = work.locator("article#noon-mcit-genai [data-previews] [data-frame]");
+  await expect(pair).toHaveCount(2);
+  const [a, b] = [await pair.nth(0).boundingBox(), await pair.nth(1).boundingBox()];
+  expect(Math.abs(a!.height - b!.height)).toBeLessThan(4);
+  expect(b!.x).toBeGreaterThan(a!.x + a!.width);
   await expect(work.locator("article#noon-mcit-genai [data-strip]")).toBeHidden();
 });
 

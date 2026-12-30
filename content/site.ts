@@ -37,6 +37,8 @@ export type NoonProject = {
   outcomes: readonly string[];
   metrics: readonly Metric[];
   media: readonly Media[];
+  // A second image shown beside the preview on the Selected work card.
+  highlight?: Media;
   // Public sites, where one exists. Internal tools stay unlinked.
   links: readonly { label: string; href: string }[];
   // How the case lays its media out. "wide" runs the first image across the
@@ -192,6 +194,13 @@ const noonProjects: readonly NoonProject[] = [
       { label: "Visit noonai.noon.edu.sa", href: "https://noonai.noon.edu.sa/" },
       { label: "Visit the Palestine edition", href: "https://noonai.noon.edu.sa/mtde" },
     ],
+    highlight: {
+      src: "/media/noon/mcit-closing-ceremony.jpg",
+      alt: "Three men in white thobes on a stage in front of a large illustrated screen, one speaking into a microphone, with an audience seen from behind in the foreground.",
+      caption: "The closing ceremony for the Riyadh students who earned the certificate.",
+      width: 1600,
+      height: 1128,
+    },
     media: [
       {
         src: "/media/noon/mcit-entry-2026-12.jpg",
@@ -240,13 +249,6 @@ const noonProjects: readonly NoonProject[] = [
         caption: "Curriculum: test an app and describe what needs fixing.",
         width: 1456,
         height: 819,
-      },
-      {
-        src: "/media/noon/mcit-closing-ceremony.jpg",
-        alt: "Three men in white thobes on a stage in front of a large illustrated screen, one speaking into a microphone, with an audience seen from behind in the foreground.",
-        caption: "The closing ceremony for the Riyadh students who earned the certificate.",
-        width: 1600,
-        height: 1128,
       },
     ],
     treatment: "strip",
@@ -695,7 +697,7 @@ export const siteContent = {
       label: "{title} screens",
       prev: "Previous screens",
       next: "Next screens",
-      note: "{n} images, from the entry page to the closing ceremony.",
+      note: "{n} images, from the entry page to the curriculum slides.",
     },
     footerLinks: {
       linkedin: "LinkedIn",

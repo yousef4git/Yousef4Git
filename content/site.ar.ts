@@ -275,6 +275,13 @@ export const siteContentAr: SiteContent = {
             href: "https://noonai.noon.edu.sa/mtde"
           }
         ],
+        highlight: {
+          src: "/media/noon/mcit-closing-ceremony.jpg",
+          alt: "ثلاثة رجال بالثوب الأبيض على منصة أمام شاشة كبيرة مرسومة، أحدهم يتحدث في ميكروفون، ويظهر الحضور من الخلف في مقدمة الصورة.",
+          caption: "الحفل الختامي لطلاب الرياض الحاصلين على الشهادة.",
+          width: 1600,
+          height: 1128
+        },
         media: [
           {
             src: "/media/noon/mcit-entry-2026-12.jpg",
@@ -323,13 +330,6 @@ export const siteContentAr: SiteContent = {
             caption: "من المنهج: اختبار التطبيق ووصف ما يحتاج إلى إصلاح.",
             width: 1456,
             height: 819
-          },
-          {
-            src: "/media/noon/mcit-closing-ceremony.jpg",
-            alt: "ثلاثة رجال بالثوب الأبيض على منصة أمام شاشة كبيرة مرسومة، أحدهم يتحدث في ميكروفون، ويظهر الحضور من الخلف في مقدمة الصورة.",
-            caption: "الحفل الختامي لطلاب الرياض الحاصلين على الشهادة.",
-            width: 1600,
-            height: 1128
           }
         ],
         treatment: "strip",
@@ -683,7 +683,7 @@ export const siteContentAr: SiteContent = {
       label: "واجهات {title}",
       prev: "الواجهات السابقة",
       next: "الواجهات التالية",
-      note: "{n} صور، من صفحة الدخول إلى الحفل الختامي."
+      note: "{n} صور، من صفحة الدخول إلى شرائح المنهج."
     },
     footerLinks: {
       linkedin: "لينكدإن",

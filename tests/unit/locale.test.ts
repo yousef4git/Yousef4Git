@@ -96,7 +96,7 @@ describe("arabic content", () => {
   it("shows the same MCIT screens, in the same order, in Arabic", () => {
     const srcs = (c: SiteContent) => pickProject(c, "noon-mcit-genai").media.map((m) => m.src);
     expect(srcs(siteContentAr)).toEqual(srcs(siteContent));
-    expect(srcs(siteContentAr)).toHaveLength(8);
+    expect(srcs(siteContentAr)).toHaveLength(7);
   });
 
   it("keeps the same facts: figures, statuses in both languages, one working-style mention", () => {

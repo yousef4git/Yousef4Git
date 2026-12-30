@@ -95,9 +95,11 @@ describe("noon content", () => {
     expect(training.statusDetail).toBeNull();
   });
 
-  it("shows the MCIT strip with eight screens and a plain Live status", () => {
+  it("shows the MCIT strip with seven screens, the ceremony beside the preview, and a plain Live status", () => {
     const mcit = noon.projects.find((p) => p.id === "noon-mcit-genai")!;
-    expect(mcit.media).toHaveLength(8);
+    expect(mcit.media).toHaveLength(7);
+    expect(mcit.highlight?.src).toBe("/media/noon/mcit-closing-ceremony.jpg");
+    expect(existsSync(path.join(process.cwd(), "public", mcit.highlight!.src))).toBe(true);
     expect(mcit.media.map((m) => m.src)).toEqual([
       "/media/noon/mcit-entry-2026-12.jpg",
       "/media/noon/mcit-tracks-2026-12.jpg",
@@ -106,7 +108,6 @@ describe("noon content", () => {
       "/media/noon/mtde-entry-2026-12.jpg",
       "/media/noon/mcit-curriculum-prompt-parts.jpg",
       "/media/noon/mcit-curriculum-test-improve.jpg",
-      "/media/noon/mcit-closing-ceremony.jpg",
     ]);
     expect(mcit.media[0].caption).toBeUndefined();
     expect(mcit.statusDetail).toBe(
@@ -115,7 +116,7 @@ describe("noon content", () => {
     expect(mcit.summary).toContain("7,000+ students in Saudi Arabia");
     expect(mcit.summary).toContain("1,000+ more");
     expect(mcit.outcomes[0]).toBe("7,000+ students in Saudi Arabia and 1,000+ in Palestine.");
-    expect(siteContent.ui.strip.note).toBe("{n} images, from the entry page to the closing ceremony.");
+    expect(siteContent.ui.strip.note).toBe("{n} images, from the entry page to the curriculum slides.");
     expect(mcit.treatment).toBe("strip");
     expect(mcit.status).toBe("Live");
     expect(JSON.stringify(mcit)).not.toMatch(/pilot/i);

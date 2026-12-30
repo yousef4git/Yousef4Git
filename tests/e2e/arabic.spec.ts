@@ -80,7 +80,7 @@ test("the Arabic page renders every chapter, the legacy anchors and the folds", 
   await details.locator("summary").click();
   await expect(details).toHaveAttribute("open", "");
   await expect(page.locator("article#noon-mcit-genai")).toContainText(siteContentAr.ui.caseLabels.work);
-  await expect(page.locator("article#noon-mcit-genai [data-strip] li")).toHaveCount(8);
+  await expect(page.locator("article#noon-mcit-genai [data-strip] li")).toHaveCount(7);
   await page.goto("/ar#noon-ops-hr-integration");
   await expect(page.locator("article#noon > details")).toHaveAttribute("open", "");
   await expect(page.locator("article#noon-ops-hr-integration [data-flow]")).toBeVisible();
