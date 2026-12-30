@@ -4,7 +4,7 @@ import Image from "next/image";
 import type { Media } from "@/content/site";
 import { useContent } from "@/components/LocaleProvider";
 
-// Ten screens of different ratios share one height and keep their natural
+// Screens of different ratios share one height and keep their natural
 // widths, so nothing is cropped and the strip reads like a contact sheet. It
 // is a native horizontal scroller: the thumb works on a phone, the two buttons
 // work for a mouse, and the page's vertical scroll is never captured.

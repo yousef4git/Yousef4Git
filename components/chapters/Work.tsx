@@ -108,11 +108,17 @@ export default function Work() {
                       <h3 className="mt-4 font-display text-3xl leading-tight text-bone md:text-4xl">{p.title}</h3>
                       <p className="mt-2 text-sm text-noon">{workSection.noonContext}</p>
                       <p className="mt-0.5 text-sm text-bone/80">{p.role}</p>
-                      {p.links.map((l) => (
-                        <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className={NOON_LINK}>
-                          {l.label}
-                        </a>
-                      ))}
+                      {p.links.length > 0 && (
+                        <ul className="flex flex-wrap gap-x-5">
+                          {p.links.map((l) => (
+                            <li key={l.href}>
+                              <a href={l.href} target="_blank" rel="noopener noreferrer" className={NOON_LINK}>
+                                {l.label}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
                     <div className="md:col-span-8">
                       <p className="max-w-prose text-lg leading-relaxed text-bone/90">{p.summary}</p>

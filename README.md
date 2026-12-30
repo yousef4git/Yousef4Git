@@ -2,7 +2,7 @@
 <div align="center">
 
 <a href="https://git.io/typing-svg">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=24&pause=1200&color=00B4D8&center=true&vCenter=true&random=false&width=800&lines=Hey%2C+I'm+Yousef+Alshuwayi+%F0%9F%87%B8%F0%9F%87%A6;AI+Systems+Engineer+at+Noon+Academy;I+build+internal+tools+and+AI+learning+platforms;2%2C000%2B+students+taught%2C+still+teaching;Riyadh%2C+Saudi+Arabia" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=24&pause=1200&color=00B4D8&center=true&vCenter=true&random=false&width=800&lines=Hey%2C+I'm+Yousef+Alshuwayi+%F0%9F%87%B8%F0%9F%87%A6;AI+Systems+Engineer;I+build+internal+tools+and+AI+learning+platforms;2%2C000%2B+students+taught%2C+still+teaching;Riyadh%2C+Saudi+Arabia" alt="Typing SVG" />
 </a>
 
 <br/><br/>
@@ -17,27 +17,27 @@
 
 ## About Me
 
-I am an AI Systems Engineer at Noon Academy in Riyadh. I turn day-to-day operational problems into working tools: a training portal the team runs themselves, a daily HR data integration, a student generative AI platform with its Arabic learning content, and hands-on AI sessions for students. I work with the people using each system, then build, test, improve and hand it over.
+I am an AI engineer in Riyadh, AWS Certified Solutions Architect and AWS Certified AI Business Strategist, and the founder of **Rusokh**, a live platform where instructors publish their courses, with 3,000+ students in total. From June 2026 to December 2026 I was an AI Systems Engineer at Noon Academy, where I turned day-to-day operational problems into working tools: a training portal the team runs themselves, a daily HR data integration, a student generative AI platform with its learning content, and hands-on AI sessions for students. I work with the people using each system, then build, test, improve and hand it over.
 
-Before that I co-founded **GHRS Ventures**, an AI and software consulting venture. I built and launched software for Saudi businesses through GHRS, delivered an education AI system with rule-based decisions and human review, and advised a freight company on its AI architecture. I also built **Rusokh**, a course platform that is live and in use.
+I also co-founded **GHRS Ventures**, an AI and software consulting venture. I built and launched software for Saudi businesses through GHRS, delivered an education AI system with rule-based decisions and human review, and advised a freight company on its AI architecture.
 
 I have taught computer science courses to **2,000+ students**, with a 4.9/5 learner rating. Before engineering I managed the deployment of **1,500 staff across 85 Riyadh Metro stations** in one month for the launch. I was selected 1 of 66 for **Apple's AI program**.
 
 ```
-Operations at national scale → computer science and AI → consulting → Noon Academy.
+Operations at national scale → computer science and AI → consulting → Noon Academy → Rusokh.
 ```
 
 > I keep AI out of the parts where plain rules are safer.
 
 ---
 
-## At Noon Academy
+## Built at Noon Academy
 
 | Project | What it is | Status |
 | --- | --- | --- |
 | [**Training & Development Portal**](https://trainingat.noon.edu.sa/) | Trainee, trainer and programme-admin workflows in one training record, with cohort setup, content management, analytics and exports. | 🟢 Live |
 | **Ops-to-HR placement integration** | Daily sync of work locations, sections and direct managers from the ops system into the HR platform; unmatched records are held for review. | ✅ Live and handed over |
-| [**MCIT × Noon generative AI learning platform**](https://noonai.noon.edu.sa/) | Student, teacher and admin flows plus the Arabic curriculum: prompt practice with feedback, app building with saved versions, knowledge checks. | 🟢 Live |
+| [**MCIT × Noon generative AI learning platform**](https://noonai.noon.edu.sa/) | Student, teacher and admin flows plus the curriculum: prompt practice with feedback, app building with saved versions, knowledge checks. It reached 7,000+ students in Saudi Arabia, and an [edition for Palestine's Ministry of Telecommunications and Digital Economy](https://noonai.noon.edu.sa/mtde) reached 1,000+ more. | 🟢 Live |
 | **AI Week, boys' session** | Co-created and delivered the boys' session. 525 attended; 88% of 365 survey respondents responded positively. | ✅ Delivered |
 
 ---
@@ -80,7 +80,7 @@ Operations at national scale → computer science and AI → consulting → Noon
 | Project                          | What it is                                                                          | Status      |
 | -------------------------------- | ----------------------------------------------------------------------------------- | ----------- |
 | **Risk-triage system**           | Document intake and risk scoring for an education platform. Rules score, AI handles only the Arabic text. Paid client work. | ✅ Delivered |
-| [**Rusokh**](https://rusokh.com) | A course platform I built for myself, now live and in use. Next.js, Convex, payments, video, in Arabic and English.         | 🟢 Live      |
+| [**Rusokh**](https://rusokh.com) | The platform I founded, live and in use: instructors in different fields publish their courses, with payments and video delivery. 3,000+ students in total. Next.js, Convex. | 🟢 Live      |
 | **GHRS** غرس                     | Client work for Saudi businesses: rebuilt websites, automated WhatsApp Business, connected internal tools to customer channels. | ✅ Delivered |
 
 ---
@@ -103,7 +103,8 @@ SDA Agentic AI Bootcamp · 7 weeks · selective admission · 2026 · completed
 
 | | Program | Issuer | Year |
 |-|---------|--------|------|
-| ☁️ | AWS Certified AI Business Strategist, Early Adopter designation *(AI investment decisions, business cases, responsible governance, adoption from pilot to production)* | Amazon Web Services Training and Certification | |
+| ☁️ | AWS Certified Solutions Architect, Associate *(designing secure, scalable, resilient and cost-aware systems on AWS)* | Amazon Web Services Training and Certification | 2026 |
+| ☁️ | AWS Certified AI Business Strategist, Early Adopter designation *(AI investment decisions, business cases, responsible governance, adoption from pilot to production)* | Amazon Web Services Training and Certification | 2026 |
 | ✅ | Agentic AI Bootcamp *(completed, 7 weeks, selective admission)* | SDA Academy | 2026 |
 | 📊 | Certified Data Management Professional (CDMP), Associate | DAMA | 2026 |
 | ⚡ | Vibe Coding | SDAIA, Saudi Data & AI Authority | 2026 |
@@ -119,6 +120,6 @@ SDA Agentic AI Bootcamp · 7 weeks · selective admission · 2026 · completed
 <div align="center">
 
 *Riyadh · Saudi Arabia*
-*AI Systems Engineer at Noon Academy. Open to conversations about AI engineering and consulting work in Saudi Arabia and the GCC.*
+*AI engineer and founder of Rusokh. Open to new roles and to conversations about AI engineering and consulting work in Saudi Arabia and the GCC.*
 
 </div>

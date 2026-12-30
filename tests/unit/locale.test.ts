@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { siteContent } from "../../content/site";
+import { siteContent, type SiteContent } from "../../content/site";
 import { siteContentAr } from "../../content/site.ar";
 import { contentFor, localePath, pickCredential, pickProject } from "../../content/locale";
 
@@ -85,12 +85,18 @@ describe("arabic content", () => {
         if (m.caption !== undefined) expect(m.caption).toMatch(ARABIC);
       }
     }
-    for (const id of ["aws", "cdmp", "apple", "sda", "mckinsey"] as const) {
+    for (const id of ["aws-saa", "aws", "cdmp", "apple", "sda", "mckinsey"] as const) {
       expect(pickCredential(ar, id).name).toBe(pickCredential(siteContent, id).name);
       expect(pickCredential(ar, id).designation).toBe(pickCredential(siteContent, id).designation);
     }
     expect(ar.noon.title).toBe("Noon Academy");
     expect(ar.experience.toolkit.items).toBe(siteContent.experience.toolkit.items);
+  });
+
+  it("shows the same MCIT screens, in the same order, in Arabic", () => {
+    const srcs = (c: SiteContent) => pickProject(c, "noon-mcit-genai").media.map((m) => m.src);
+    expect(srcs(siteContentAr)).toEqual(srcs(siteContent));
+    expect(srcs(siteContentAr)).toHaveLength(8);
   });
 
   it("keeps the same facts: figures, statuses in both languages, one working-style mention", () => {

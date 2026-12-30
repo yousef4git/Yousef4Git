@@ -9,9 +9,9 @@ import ChapterHead from "@/components/ChapterHead";
 const VERIFY =
   "mt-3 inline-block text-xs font-medium text-gold underline-offset-4 hover:text-gold-bright hover:underline";
 
-// Two groups in DOM and reading order: the professional certifications as two
-// equal wide rows, then the programmes. The degree and the shorter courses
-// close the chapter. Nothing is reordered by CSS.
+// Two groups in DOM and reading order: the professional certifications as
+// equal columns (stacked rows on a phone), then the programmes. The degree
+// and the shorter courses close the chapter. Nothing is reordered by CSS.
 export default function Credentials() {
   const container = useRef<HTMLElement>(null);
   const { credentials: c, ui } = useContent();
@@ -59,11 +59,11 @@ export default function Credentials() {
         <ChapterHead title={c.title} lead={c.lead} />
         <div className="mt-12 px-6">
           <h3 className="text-sm text-stone">{c.primaryHeading}</h3>
-          <ol data-cred-primary className="mt-4 grid grid-cols-1 gap-x-8 md:grid-cols-2">
+          <ol data-cred-primary className="mt-4 grid grid-cols-1 gap-x-8 md:grid-cols-3">
             {certifications.map((x) => (
               <li
                 key={x.id}
-                className="grid grid-cols-[5.5rem_1fr] gap-x-5 gap-y-3 border-t border-bone/10 py-8"
+                className="grid grid-cols-[5.5rem_1fr] gap-x-5 gap-y-3 border-t border-bone/10 py-8 md:grid-cols-1 md:content-start"
               >
                 <div className="flex h-[5.5rem] w-[5.5rem] items-center justify-center overflow-hidden rounded-lg border border-bone/10 bg-bone p-2">
                   <Image src={x.img} alt="" width={176} height={176} className="h-full w-full object-contain" />

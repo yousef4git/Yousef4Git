@@ -3,6 +3,7 @@ import type { Locale } from "@/content/locale";
 import LocaleProvider from "@/components/LocaleProvider";
 import Nav from "@/components/Nav";
 import Hero from "@/components/chapters/Hero";
+import About from "@/components/chapters/About";
 import Work from "@/components/chapters/Work";
 import Experience from "@/components/chapters/Experience";
 import Teaching from "@/components/chapters/Teaching";
@@ -20,6 +21,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
       <main>
         <Nav />
         <Hero />
+        <About />
         <Work />
         <Experience />
         <Teaching />

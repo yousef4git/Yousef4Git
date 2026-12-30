@@ -2,6 +2,8 @@ import { describe, it, expect } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { siteContent, credentialById } from "../../content/site";
+import { siteContentAr } from "../../content/site.ar";
+import { personJsonLd } from "../../lib/jsonld";
 
 const RETRACTED = ["100%", "16 days", "Sixteen days", "30M", "30 million", "Arabic-first", "520 code", "21 database", "45 Riyadh Metro", "45 stations"];
 
@@ -90,9 +92,27 @@ describe("noon content", () => {
     expect(training.statusDetail).toBeNull();
   });
 
-  it("shows the MCIT strip with ten screens and a plain Live status", () => {
+  it("shows the MCIT strip with eight screens and a plain Live status", () => {
     const mcit = noon.projects.find((p) => p.id === "noon-mcit-genai")!;
-    expect(mcit.media).toHaveLength(10);
+    expect(mcit.media).toHaveLength(8);
+    expect(mcit.media.map((m) => m.src)).toEqual([
+      "/media/noon/mcit-entry-2026-12.jpg",
+      "/media/noon/mcit-tracks-2026-12.jpg",
+      "/media/noon/mcit-in-class-2026-12.jpg",
+      "/media/noon/mcit-projects-2026-12.jpg",
+      "/media/noon/mtde-entry-2026-12.jpg",
+      "/media/noon/mcit-curriculum-prompt-parts.jpg",
+      "/media/noon/mcit-curriculum-test-improve.jpg",
+      "/media/noon/mcit-closing-ceremony.jpg",
+    ]);
+    expect(mcit.media[0].caption).toBeUndefined();
+    expect(mcit.statusDetail).toBe(
+      "The MCIT partnership closed with a ceremony for the Riyadh students who earned the certificate."
+    );
+    expect(mcit.summary).toContain("7,000+ students in Saudi Arabia");
+    expect(mcit.summary).toContain("1,000+ more");
+    expect(mcit.outcomes[0]).toBe("7,000+ students in Saudi Arabia and 1,000+ in Palestine.");
+    expect(siteContent.ui.strip.note).toBe("{n} images, from the entry page to the closing ceremony.");
     expect(mcit.treatment).toBe("strip");
     expect(mcit.status).toBe("Live");
     expect(JSON.stringify(mcit)).not.toMatch(/pilot/i);
@@ -126,7 +146,10 @@ describe("noon content", () => {
   it("links the two public Noon sites and nothing internal", () => {
     const hrefs = Object.fromEntries(noon.projects.map((p) => [p.id, p.links.map((l) => l.href)]));
     expect(hrefs["noon-training-development"]).toEqual(["https://trainingat.noon.edu.sa/"]);
-    expect(hrefs["noon-mcit-genai"]).toEqual(["https://noonai.noon.edu.sa/"]);
+    expect(hrefs["noon-mcit-genai"]).toEqual([
+      "https://noonai.noon.edu.sa/",
+      "https://noonai.noon.edu.sa/mtde",
+    ]);
     expect(hrefs["noon-ops-hr-integration"]).toEqual([]);
   });
 
@@ -135,7 +158,7 @@ describe("noon content", () => {
   it("gives the early placement tool no card and no system names", () => {
     expect(noon.projects.some((p) => /placement/i.test(p.id))).toBe(false);
     expect(noon.intro).toBe(
-      "At Noon Academy, I build training platforms, AI learning experiences and operational integrations, working with the teams that use them."
+      "At Noon Academy, I built training platforms, AI learning experiences and operational integrations, working with the teams that use them."
     );
   });
 
@@ -174,11 +197,37 @@ describe("voice", () => {
   });
   it("leads with the broader identity and keeps the formal title as a fact", () => {
     expect(siteContent.role).toBe("AI Systems Engineer · Educator");
-    expect(siteContent.hero.currentRole).toBe("Currently AI Systems Engineer at Noon Academy.");
-    expect(siteContent.noon.meta).toMatch(/^AI Systems Engineer, Central Operations/);
+    expect(siteContent.hero.currentRole).toBe("Founder of Rusokh. Previously AI Systems Engineer at Noon Academy.");
+    expect(siteContent.noon.meta).toBe("AI Systems Engineer, Central Operations, June 2026 to December 2026");
   });
-  it("orders the chapters work first, method after the evidence", () => {
-    expect(siteContent.chapters).toEqual(["hero", "work", "experience", "teaching", "method", "credentials"]);
+  it("orders the chapters with About between the hero and the work, method after the evidence", () => {
+    expect(siteContent.chapters).toEqual(["hero", "about", "work", "experience", "teaching", "method", "credentials"]);
+  });
+  it("has three non-empty About paragraphs in both languages", () => {
+    for (const c of [siteContent, siteContentAr]) {
+      expect(c.about.title.trim()).not.toBe("");
+      expect(c.about.paragraphs).toHaveLength(3);
+      for (const p of c.about.paragraphs) expect(p.trim().length).toBeGreaterThan(40);
+    }
+    expect(siteContent.about.title).toBe("About");
+    expect(siteContentAr.about.title).toBe("نبذة عني");
+  });
+  // Noon ended in December 2026: past work keeps its name, but nothing says he
+  // works there now.
+  it("says nowhere that Noon is the current job, and avoids the retired wording", () => {
+    const sources = [JSON.stringify(siteContent), JSON.stringify(siteContentAr), read("content/persona.md"), read("README.md")];
+    for (const t of sources) {
+      expect(t).not.toMatch(/bilingual|ثنائية اللغة|Arabic\/English|course platform/i);
+    }
+    for (const t of [sources[0], sources[1], sources[2]]) {
+      expect(t).not.toMatch(/Currently AI Systems Engineer|since July 2026|منذ يوليو 2026/);
+    }
+    expect(read("README.md")).not.toMatch(/AI\+Systems\+Engineer\+at\+Noon\+Academy/);
+  });
+  it("publishes no count of student projects", () => {
+    for (const t of [JSON.stringify(siteContent), JSON.stringify(siteContentAr), read("content/persona.md"), read("README.md")]) {
+      expect(t).not.toMatch(/\d[\d,]*\+? (student )?projects|\d[\d,]* مشروع/i);
+    }
   });
 });
 
@@ -213,7 +262,10 @@ describe("chat grounding", () => {
     expect(persona).toMatch(/AI assistant/);
     expect(persona).toContain("/cv/Yousef-Alshuwayi-AI-Engineer.pdf");
     expect(persona).not.toMatch(/Shaguf/i);
-    expect(persona).not.toMatch(/founder of rusokh/i);
+    expect(persona).toMatch(/Founder of Rusokh/);
+    expect(persona).toMatch(/Solutions Architect/);
+    expect(persona).toMatch(/29 December 2026/);
+    expect(persona).not.toMatch(/not a cloud architecture certification/i);
     const { chat } = siteContent;
     expect(chat.assistant).toBe("AI assistant");
     expect(chat.subtitle).toBe("AI-generated answers about my work.");
@@ -225,13 +277,27 @@ describe("chat grounding", () => {
 describe("credentials and contact", () => {
   const { credentials, hero } = siteContent;
 
-  it("adds the AWS credential with its designation, its badge page and no invented date", () => {
+  it("leads with the AWS Solutions Architect certificate, issued in 2026", () => {
+    const saa = credentialById("aws-saa");
+    expect(saa.category).toBe("certification");
+    expect(saa.name).toBe("AWS Certified Solutions Architect");
+    expect(saa.designation).toBe("Associate");
+    expect(saa.issuer).toBe("Amazon Web Services Training and Certification");
+    expect(saa.year).toBe("2026");
+    expect(saa.img).toBe("/media/cert-aws-solutions-architect-associate.png");
+    expect(saa.href).toBe("https://www.credly.com/badges/29d10787-a7f7-4ef0-95dd-acb0e12e8da7");
+    expect(saa.description).toBe("Covers designing secure, scalable, resilient and cost-aware systems on AWS.");
+    expect(existsSync(path.join(process.cwd(), "public", saa.img))).toBe(true);
+    expect(credentialById("aws").year).toBe("2026");
+  });
+
+  it("adds the AWS credential with its designation, its badge page and its year", () => {
     const aws = credentials.list.find((c) => c.id === "aws");
     expect(aws).toBeDefined();
     expect(aws!.name).toBe("AWS Certified AI Business Strategist");
     expect(aws!.designation).toBe("Early Adopter");
     expect(aws!.issuer).toBe("Amazon Web Services Training and Certification");
-    expect(aws!.year).toBeNull();
+    expect(aws!.year).toBe("2026");
     expect(aws!.href).toBe("https://www.credly.com/badges/2d8a0251-c153-4109-9181-cce562481783");
     expect(aws!.description).toMatch(/pilot to production/);
     expect(existsSync(path.join(process.cwd(), "public", aws!.img))).toBe(true);
@@ -262,8 +328,8 @@ describe("credentials and contact", () => {
     expect(credentials.education).not.toMatch(/\d{4}|expected/i);
   });
 
-  it("puts AWS then CDMP in the hero, by id, each with its designation and link", () => {
-    expect(hero.credentials).toEqual(["aws", "cdmp"]);
+  it("puts the three professional certifications in the hero, by id, each with its designation and link", () => {
+    expect(hero.credentials).toEqual(["aws-saa", "aws", "cdmp"]);
     for (const id of hero.credentials) {
       const c = credentialById(id);
       expect(c.category).toBe("certification");
@@ -274,6 +340,7 @@ describe("credentials and contact", () => {
 
   it("orders the professional certifications before the programmes", () => {
     expect(credentials.list.map((c) => [c.id, c.category])).toEqual([
+      ["aws-saa", "certification"],
       ["aws", "certification"],
       ["cdmp", "certification"],
       ["apple", "programme"],
@@ -313,18 +380,18 @@ describe("credentials and contact", () => {
   // improving until it became a full platform, told through the walls he hit
   // as an instructor; never a founder title. The teaching platform is not
   // named anywhere public.
-  it("tells Rusokh as a project that grew into a platform, with no founder title", () => {
+  it("tells Rusokh as the founder's live platform, and never names the teaching platform or Shaguf", () => {
     const rusokh = siteContent.work.find((w) => w.id === "rusokh")!;
-    expect(rusokh.kicker).toBe("A project that grew into a full platform");
-    expect(rusokh.line).toMatch(/^I hit the same walls on every course platform I taught on, so I built my own\./);
-    expect(rusokh.line).toMatch(/full platform that serves the need/);
+    expect(rusokh.kicker).toBe("Founder");
+    expect(rusokh.line).toBe(
+      "I hit the same walls on every platform I taught on, so I built my own. It started as a small project and kept improving, release after release. Today it is a live platform where multiple instructors in different fields publish their courses, with payments and video delivery, and 3,000+ students in total."
+    );
     expect(hero.proof.map((p) => p.text)).toEqual([
-      "Built Rusokh, a live course platform",
+      "Built Rusokh, a live learning platform",
       "2,000+ computer science students taught",
       "4.9/5 learner rating",
     ]);
     const text = JSON.stringify(siteContent);
-    expect(text).not.toMatch(/founder of|founded/i);
     expect(siteContent.role).not.toMatch(/founder/i);
     expect(text).not.toMatch(/Shaguf/i);
     expect(siteContent.teaching.stats[0]).toEqual({ value: "2,000", unit: "+", label: "Students taught" });
@@ -333,5 +400,14 @@ describe("credentials and contact", () => {
   it("shows the teaching start year as a static stat, not a duration", () => {
     expect(siteContent.teaching.stats[2]).toEqual({ value: "2022", label: "Teaching since" });
     expect(JSON.stringify(siteContent.teaching)).not.toMatch(/four years|And counting/);
+  });
+});
+
+describe("structured data", () => {
+  it("names Rusokh as the organisation and lists the Solutions Architect credential", () => {
+    expect(personJsonLd.worksFor).toEqual({ "@type": "Organization", name: "Rusokh", url: "https://rusokh.com" });
+    expect(personJsonLd.hasCredential.map((c) => c.name)).toContain(
+      "AWS Certified Solutions Architect - Associate, Amazon Web Services Training and Certification"
+    );
   });
 });

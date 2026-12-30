@@ -47,7 +47,7 @@ export type NoonProject = {
   flow: Flow | null;
 };
 
-export type CredentialId = "aws" | "cdmp" | "apple" | "sda" | "mckinsey";
+export type CredentialId = "aws-saa" | "aws" | "cdmp" | "apple" | "sda" | "mckinsey";
 
 export type Credential = {
   id: CredentialId;
@@ -87,12 +87,13 @@ const noonProjects: readonly NoonProject[] = [
     status: "Live",
     statusDetail: null,
     summary:
-      "Built an Arabic training portal covering trainee, trainer and administration workflows. The team can run standard cohorts without routine engineering support.",
+      "Built a training portal covering trainee, trainer and administration workflows. The team runs standard cohorts without routine engineering support.",
     description:
-      "I built a portal in Arabic covering the trainee journey, trainers' daily work and programme administration. Trainees can see their agenda, complete exercises, reflect on each day and follow their progress. Trainers can manage attendance, run activities and record assessments. The training team can set up cohorts, update content, review results and export reports without needing engineering for normal programme changes.",
+      "I built a portal covering the trainee journey, trainers' daily work and programme administration. Trainees can see their agenda, complete exercises, reflect on each day and follow their progress. Trainers can manage attendance, run activities and record assessments. The training team can set up cohorts, update content, review results and export reports without needing engineering for normal programme changes.",
     work: [
       "Built separate workflows for trainees, trainers, programme administrators and read-only oversight.",
       "Brought agendas, attendance, exercises, reflections and practical assessments into one training record.",
+      "Sent each trainee's final result, passed or failed, to the main database and the HR system.",
       "Added cohort setup, content management, completion decisions, analytics, archives and Excel exports.",
       "Worked through the training team's post-launch feedback and addressed 26 points in five days.",
     ],
@@ -168,80 +169,63 @@ const noonProjects: readonly NoonProject[] = [
     title: "MCIT × Noon: generative AI learning platform",
     role: "Built the full platform and created the learning content.",
     status: "Live",
-    statusDetail: "Student, teacher and admin flows are live and tested end to end.",
+    statusDetail: "The MCIT partnership closed with a ceremony for the Riyadh students who earned the certificate.",
     summary:
-      "Built the live student, teacher and admin platform and created its Arabic learning content, connecting prompt practice, feedback and app building.",
+      "Built the student, teacher and admin platform and its learning content. It reached 7,000+ students in Saudi Arabia, and an edition for Palestine's Ministry of Telecommunications and Digital Economy reached 1,000+ more.",
     description:
-      "I built the student platform, teacher board and admin tools, and created the Arabic learning content. Students learn how generative AI works, practise writing better prompts, and build a small app they can test, improve and share. I also wrote the activities, knowledge checks, prompt-feedback rubric and teacher guidance. The platform links each student's answers, prompt attempts and app versions, so the programme can follow the learning process rather than collect final project links alone.",
+      "I built the student platform, teacher board and admin tools, and created the learning content. Students learn how generative AI works, practise writing better prompts, and build a small app they can test, improve and share. I also wrote the activities, knowledge checks, prompt-feedback rubric and teacher guidance. The platform links each student's answers, prompt attempts and app versions, so the programme can follow the learning process rather than collect final project links alone.",
     work: [
       "Built an eight-step student journey from initial questions through prompt practice, app creation and the final knowledge check.",
       "Built prompt feedback with retries, app generation, improvement requests, saved versions and project sharing.",
-      "Created the Arabic curriculum, on-screen activities, knowledge questions and teacher guidance.",
+      "Created the curriculum, on-screen activities, knowledge questions and teacher guidance.",
       "Built teacher session controls, progress reporting, admin tools and AI-spending safeguards.",
       "Tested the full flow end to end.",
+      "Joined the MCIT meetings and helped find the trainers.",
+      "Delivered an edition for Palestine's Ministry of Telecommunications and Digital Economy midway through the project.",
     ],
     outcomes: [
-      "A live platform with student, teacher and admin workflows.",
-      "Learning content and classroom materials ready for use.",
-      "Student-linked answers, prompt attempts and app versions available for programme reporting.",
+      "7,000+ students in Saudi Arabia and 1,000+ in Palestine.",
+      "One platform for students, teachers and admins, tested from start to end.",
     ],
     metrics: [],
-    links: [{ label: "Visit noonai.noon.edu.sa", href: "https://noonai.noon.edu.sa/" }],
+    links: [
+      { label: "Visit noonai.noon.edu.sa", href: "https://noonai.noon.edu.sa/" },
+      { label: "Visit the Palestine edition", href: "https://noonai.noon.edu.sa/mtde" },
+    ],
     media: [
       {
-        src: "/media/noon/mcit-student-entry-2026-11.jpg",
-        alt: "Arabic entry screen for Noon's student AI workshop: the headline, a blank class-code field and a teacher-and-students illustration.",
+        src: "/media/noon/mcit-entry-2026-12.jpg",
+        alt: "Arabic entry page of the Noon learning portal: the headline, a class-code field and a sign-in option beside an illustration of two students at a laptop.",
         width: 1440,
         height: 900,
       },
       {
-        src: "/media/noon/mcit-prompt-elements.jpg",
-        alt: "Arabic learning activity breaking a prompt into goal, context, constraints and output format.",
-        caption: "A learning activity explaining the four parts of a useful prompt.",
-        width: 938,
-        height: 708,
+        src: "/media/noon/mcit-tracks-2026-12.jpg",
+        alt: "Two cards on a cream background for the learning tracks, generative AI and agentic AI, each with a short Arabic description and a small illustration.",
+        caption: "Two learning tracks: generative AI and agentic AI.",
+        width: 1440,
+        height: 370,
       },
       {
-        src: "/media/noon/mcit-prompt-feedback.jpg",
-        alt: "Arabic prompt-practice screen showing Sanad feedback and two saved attempts.",
-        caption: "Prompt feedback and retry history.",
-        width: 938,
-        height: 708,
+        src: "/media/noon/mcit-in-class-2026-12.jpg",
+        alt: "The in-class section with two illustrated cards, one for an app built from an idea and one for a working AI assistant, each listing three numbered steps in Arabic.",
+        caption: "What students build in class, step by step.",
+        width: 1440,
+        height: 705,
       },
       {
-        src: "/media/noon/mcit-project-prompt.jpg",
-        alt: "Arabic project-idea form that turns a student's goal and two requested features into an app-building prompt.",
-        caption: "Turning a project idea into an app-building prompt.",
-        width: 938,
-        height: 708,
+        src: "/media/noon/mcit-projects-2026-12.jpg",
+        alt: "The projects library page in Arabic, with project categories as cards and year filters below.",
+        caption: "The library of projects made by students.",
+        width: 1440,
+        height: 705,
       },
       {
-        src: "/media/noon/mcit-app-builder.jpg",
-        alt: "Arabic student app builder with a generated planets quiz and controls for requesting improvements.",
-        caption: "Building, testing and improving a small app.",
-        width: 1048,
-        height: 708,
-      },
-      {
-        src: "/media/noon/mcit-version-history.jpg",
-        alt: "Student app-version history with controls to open or restore saved versions.",
-        caption: "Saved app versions with open and restore controls.",
-        width: 1048,
-        height: 708,
-      },
-      {
-        src: "/media/noon/mcit-knowledge-check.jpg",
-        alt: "Arabic post-activity knowledge question with an answer explanation.",
-        caption: "A knowledge check with an answer explanation.",
-        width: 938,
-        height: 708,
-      },
-      {
-        src: "/media/noon/mcit-completion.jpg",
-        alt: "Arabic completion screen with access to a sample project, certificate downloads and the completed learning steps.",
-        caption: "Completion screen with project access and certificate downloads.",
-        width: 1484,
-        height: 761,
+        src: "/media/noon/mtde-entry-2026-12.jpg",
+        alt: "Arabic entry page of the Palestine edition, with the Palestinian, Saudi ministry and Noon logos, an introductory text box and the class-code form.",
+        caption: "The edition for Palestine's Ministry of Telecommunications and Digital Economy.",
+        width: 1440,
+        height: 900,
       },
       {
         src: "/media/noon/mcit-curriculum-prompt-parts.jpg",
@@ -257,6 +241,13 @@ const noonProjects: readonly NoonProject[] = [
         width: 1456,
         height: 819,
       },
+      {
+        src: "/media/noon/mcit-closing-ceremony.jpg",
+        alt: "Three men in white thobes on a stage in front of a large illustrated screen, one speaking into a microphone, with an audience seen from behind in the foreground.",
+        caption: "The closing ceremony for the Riyadh students who earned the certificate.",
+        width: 1600,
+        height: 1128,
+      },
     ],
     treatment: "strip",
     flow: null,
@@ -270,7 +261,7 @@ const noonProjects: readonly NoonProject[] = [
     summary:
       "Co-created and delivered the boys' AI Week session, with 525 attendees and 88% positive responses in the end-of-session survey.",
     description:
-      "I co-created and delivered the boys' AI Week session. We used short Arabic challenges around image understanding, reading tone and testing code. Students tried the tasks themselves, compared their answers with Claude and discussed where AI helped or got things wrong. The aim was simple: use AI, but check its work and make your own judgement.",
+      "I co-created and delivered the boys' AI Week session. We used short challenges around image understanding, reading tone and testing code. Students tried the tasks themselves, compared their answers with Claude and discussed where AI helped or got things wrong. The aim was simple: use AI, but check its work and make your own judgement.",
     work: [
       "Prepared the session and learning activities.",
       "Co-delivered the boys' session using hands-on challenges and live student participation.",
@@ -300,13 +291,25 @@ const noonProjects: readonly NoonProject[] = [
 // the programmes. Components pick credentials by id, never by position.
 const credentials: readonly Credential[] = [
   {
+    id: "aws-saa",
+    category: "certification",
+    img: "/media/cert-aws-solutions-architect-associate.png",
+    name: "AWS Certified Solutions Architect",
+    designation: "Associate",
+    issuer: "Amazon Web Services Training and Certification",
+    year: "2026",
+    href: "https://www.credly.com/badges/29d10787-a7f7-4ef0-95dd-acb0e12e8da7",
+    note: null,
+    description: "Covers designing secure, scalable, resilient and cost-aware systems on AWS.",
+  },
+  {
     id: "aws",
     category: "certification",
     img: "/media/cert-aws-ai-business-strategist.png",
     name: "AWS Certified AI Business Strategist",
     designation: "Early Adopter",
     issuer: "Amazon Web Services Training and Certification",
-    year: null,
+    year: "2026",
     href: "https://www.credly.com/badges/2d8a0251-c153-4109-9181-cce562481783",
     note: null,
     description:
@@ -379,14 +382,12 @@ export function noonProjectById(id: string): NoonProject {
 const work: readonly WorkRow[] = [
   {
     id: "rusokh",
-    // Rusokh is a project that kept improving until it became a full
-    // platform, in Yousef's own words. Never a founder title.
-    kicker: "A project that grew into a full platform",
+    kicker: "Founder",
     meta: "Live at rusokh.com",
     title: "Rusokh",
     logo: "/media/rusokh-logo.png",
     logoAlt: "Rusokh",
-    line: "I hit the same walls on every course platform I taught on, so I built my own. It started as a small project and kept improving, release after release, until it became a full platform that serves the need: bilingual (Arabic/English), payments, video delivery, live and in use today.",
+    line: "I hit the same walls on every platform I taught on, so I built my own. It started as a small project and kept improving, release after release. Today it is a live platform where multiple instructors in different fields publish their courses, with payments and video delivery, and 3,000+ students in total.",
     preview: {
       src: "/media/rusokh-home-2026-11-13.jpg",
       alt: "The Rusokh homepage in Arabic: the hero headline and course buttons beside a Digital Logic Design course card and a tablet showing a lesson.",
@@ -435,6 +436,14 @@ export const siteContent = {
   // the Experience row, the metadata and the structured data, as a fact.
   role: "AI Systems Engineer · Educator",
   tagline: "I build AI systems and digital products, from the first requirement to launch and handover.",
+  about: {
+    title: "About",
+    paragraphs: [
+      "I'm an AI engineer, AWS Certified Solutions Architect and AWS Certified AI Business Strategist. I design and deliver complete platforms, from architecture to launch and handover.",
+      "At Noon Academy I built a training platform covering the full trainee journey, now run by the training team without routine engineering support. I also delivered an HR integration that keeps employee records aligned with daily operations, with zero errors at go-live, and the MCIT × Noon generative AI learning platform.",
+      "I founded Rusokh, a live platform where instructors publish their courses, with 3,000+ students in total. Now I want to build products for more clients, in different sectors.",
+    ],
+  },
   hero: {
     location: "Riyadh, Saudi Arabia",
     video: "/media/apple-presenting.mp4",
@@ -442,14 +451,14 @@ export const siteContent = {
     poster: "/media/apple-presenting-poster.jpg",
     videoAlt: "Yousef presenting at the Apple Developer Academy",
     videoCaption: "Apple Developer Academy",
-    // The two professional certifications, by id, in reading order. The
+    // The three professional certifications, by id, in reading order. The
     // programmes are listed in the Credentials chapter only.
-    credentials: ["aws", "cdmp"] as const,
-    currentRole: "Currently AI Systems Engineer at Noon Academy.",
+    credentials: ["aws-saa", "aws", "cdmp"] as const,
+    currentRole: "Founder of Rusokh. Previously AI Systems Engineer at Noon Academy.",
     // Three facts: the product Yousef built, then two teaching figures. The
     // teaching platform is not named anywhere on the site, by his choice.
     proof: [
-      { text: "Built Rusokh, a live course platform", href: "https://rusokh.com" },
+      { text: "Built Rusokh, a live learning platform", href: "https://rusokh.com" },
       { text: "2,000+ computer science students taught", href: null },
       { text: "4.9/5 learner rating", href: null },
     ],
@@ -498,9 +507,9 @@ export const siteContent = {
     url: "https://www.noon.edu.sa/en/",
     linkLabel: "Noon Academy website",
     title: "Noon Academy",
-    meta: "AI Systems Engineer, Central Operations, since July 2026",
+    meta: "AI Systems Engineer, Central Operations, June 2026 to December 2026",
     intro:
-      "At Noon Academy, I build training platforms, AI learning experiences and operational integrations, working with the teams that use them.",
+      "At Noon Academy, I built training platforms, AI learning experiences and operational integrations, working with the teams that use them.",
     projects: noonProjects,
     hackathon: {
       label: "Also at Noon",
@@ -642,7 +651,7 @@ export const siteContent = {
     errorLine: "The AI assistant is unavailable right now. You can reach me directly:",
     errorLinks: { email: "Email", linkedin: "LinkedIn", github: "GitHub" },
   },
-  chapters: ["hero", "work", "experience", "teaching", "method", "credentials"] as const,
+  chapters: ["hero", "about", "work", "experience", "teaching", "method", "credentials"] as const,
   locale: "en",
   dir: "ltr",
   // Page metadata and the social card's lines. The broader identity lives
@@ -686,7 +695,7 @@ export const siteContent = {
       label: "{title} screens",
       prev: "Previous screens",
       next: "Next screens",
-      note: "{n} screens, from the entry page to the draft curriculum.",
+      note: "{n} images, from the entry page to the closing ceremony.",
     },
     footerLinks: {
       linkedin: "LinkedIn",

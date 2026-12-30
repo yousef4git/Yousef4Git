@@ -14,7 +14,7 @@ const LINK =
 const ROW = "scroll-mt-24 border-t border-bone/10 py-10 md:py-14";
 const GRID = "grid grid-cols-1 gap-y-5 md:grid-cols-12 md:gap-x-8";
 
-// Three ruled rows, newest first: the current job, the consulting venture,
+// Three ruled rows, newest first: Noon Academy, the consulting venture,
 // the operations years. Each row is a title column and one paragraph; the
 // Noon row keeps its two remaining cases and the hackathon behind one fold.
 export default function Experience() {
@@ -58,7 +58,7 @@ export default function Experience() {
       <div className="mx-auto max-w-6xl">
         <ChapterHead title={experience.title} />
         <div className="mt-12 px-6">
-          {/* Noon Academy: the current job, with the cases that did not make
+          {/* Noon Academy: the last job, with the cases that did not make
               Selected work and the hackathon kept behind one fold. */}
           <article id="noon" data-exp-row className={ROW}>
             <div className={GRID}>

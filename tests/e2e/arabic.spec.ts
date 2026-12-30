@@ -47,17 +47,17 @@ for (const [name, viewport] of [
   ["desktop", { width: 1440, height: 900 }],
   ["phone", { width: 390, height: 844 }],
 ] as const) {
-  test(`the Arabic hero leads with AWS then CDMP, both in view on ${name}, with no sideways overflow`, async ({ browser }) => {
+  test(`the Arabic hero leads with the three certifications, all in view on ${name}, with no sideways overflow`, async ({ browser }) => {
     const ctx = await browser.newContext({ viewport, reducedMotion: "reduce" });
     const page = await ctx.newPage();
     await page.goto("/ar");
     await expect(page.getByRole("heading", { name: siteContentAr.name })).toBeVisible();
     const creds = page.locator('section[data-chapter="hero"] [data-hero-cred] a');
-    await expect(creds).toHaveCount(2);
-    await expect(creds.nth(0)).toContainText(pickCredential(siteContentAr, "aws").name);
-    await expect(creds.nth(1)).toContainText(pickCredential(siteContentAr, "cdmp").name);
-    await expect(creds.nth(0)).toBeInViewport();
-    await expect(creds.nth(1)).toBeInViewport();
+    await expect(creds).toHaveCount(3);
+    for (const [i, id] of (["aws-saa", "aws", "cdmp"] as const).entries()) {
+      await expect(creds.nth(i)).toContainText(pickCredential(siteContentAr, id).name);
+      await expect(creds.nth(i)).toBeInViewport();
+    }
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth
     );
@@ -80,10 +80,25 @@ test("the Arabic page renders every chapter, the legacy anchors and the folds", 
   await details.locator("summary").click();
   await expect(details).toHaveAttribute("open", "");
   await expect(page.locator("article#noon-mcit-genai")).toContainText(siteContentAr.ui.caseLabels.work);
-  await expect(page.locator("article#noon-mcit-genai [data-strip] li")).toHaveCount(10);
+  await expect(page.locator("article#noon-mcit-genai [data-strip] li")).toHaveCount(8);
   await page.goto("/ar#noon-ops-hr-integration");
   await expect(page.locator("article#noon > details")).toHaveAttribute("open", "");
   await expect(page.locator("article#noon-ops-hr-integration [data-flow]")).toBeVisible();
+});
+
+test("the Arabic About chapter reads right to left without overflow", async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  await page.goto("/ar");
+  const about = page.locator('section[data-chapter="about"]');
+  await about.scrollIntoViewIfNeeded();
+  await expect(about.getByRole("heading", { name: siteContentAr.about.title, exact: true })).toBeVisible();
+  for (const p of siteContentAr.about.paragraphs) await expect(about).toContainText(p);
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+  );
+  expect(overflow).toBe(0);
+  await ctx.close();
 });
 
 test("the Arabic chat opens with Arabic starters and the assistant framing", async ({ page }) => {

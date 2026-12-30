@@ -45,22 +45,20 @@ for (const [name, viewport] of [
   ["desktop", { width: 1440, height: 900 }],
   ["phone", { width: 390, height: 844 }],
 ] as const) {
-  test(`the hero leads with AWS then CDMP, both in view on ${name}`, async ({ browser }) => {
+  test(`the hero leads with the three certifications, all in view on ${name}`, async ({ browser }) => {
     const ctx = await browser.newContext({ viewport, reducedMotion: "reduce" });
     const page = await ctx.newPage();
     await page.goto("/");
     const creds = page.locator('section[data-chapter="hero"] [data-hero-cred] a');
-    await expect(creds).toHaveCount(2);
-    const aws = credentialById("aws");
-    const cdmp = credentialById("cdmp");
-    await expect(creds.nth(0)).toContainText(aws.name);
-    await expect(creds.nth(0)).toContainText(aws.designation!);
-    await expect(creds.nth(0)).toHaveAttribute("href", aws.href!);
-    await expect(creds.nth(1)).toContainText(cdmp.name);
-    await expect(creds.nth(1)).toContainText(cdmp.designation!);
-    await expect(creds.nth(1)).toHaveAttribute("href", cdmp.href!);
-    await expect(creds.nth(0)).toBeInViewport();
-    await expect(creds.nth(1)).toBeInViewport();
+    await expect(creds).toHaveCount(3);
+    const ids = ["aws-saa", "aws", "cdmp"] as const;
+    for (const [i, id] of ids.entries()) {
+      const c = credentialById(id);
+      await expect(creds.nth(i)).toContainText(c.name);
+      await expect(creds.nth(i)).toContainText(c.designation!);
+      await expect(creds.nth(i)).toHaveAttribute("href", c.href!);
+      await expect(creds.nth(i)).toBeInViewport();
+    }
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth
     );
@@ -68,6 +66,18 @@ for (const [name, viewport] of [
     await ctx.close();
   });
 }
+
+test("About sits between the hero and the work and reads the three paragraphs", async ({ page }) => {
+  await page.goto("/");
+  const about = page.locator('section[data-chapter="about"]');
+  await expect(about.getByRole("heading", { name: siteContent.about.title, exact: true })).toHaveCount(1);
+  for (const p of siteContent.about.paragraphs) await expect(about).toContainText(p);
+  const hero = await page.locator("#hero").boundingBox();
+  const work = await page.locator("#work").boundingBox();
+  const box = await about.boundingBox();
+  expect(box!.y).toBeGreaterThan(hero!.y);
+  expect(box!.y).toBeLessThan(work!.y);
+});
 
 test("the hero links the work, the email, the CV and LinkedIn", async ({ page }) => {
   await page.goto("/");
@@ -101,11 +111,12 @@ test("the CV link serves the AI Engineer CV", async ({ page }) => {
   expect(res.status()).toBe(200);
 });
 
-test("the credentials chapter lists AWS and CDMP first, then the programmes, then the degree", async ({ page }) => {
+test("the credentials chapter lists the three certifications first, then the programmes, then the degree", async ({ page }) => {
   await page.goto("/");
   const creds = page.locator('section[data-chapter="credentials"]');
   const names = creds.locator("h4");
   await expect(names).toHaveText([
+    "AWS Certified Solutions Architect",
     "AWS Certified AI Business Strategist",
     "Certified Data Management Professional (CDMP)",
     "Apple AI Program",
@@ -116,7 +127,7 @@ test("the credentials chapter lists AWS and CDMP first, then the programmes, the
   await expect(creds.locator("[data-cred-primary]")).toContainText("Associate");
   await expect(creds.locator("[data-cred-education]")).toContainText("BSc Computer Science");
   const links = creds.locator('a[href^="https"]');
-  await expect(links).toHaveCount(3);
+  await expect(links).toHaveCount(4);
   for (const link of await links.all()) {
     await expect(link).toHaveAttribute("target", "_blank");
     await expect(link).toHaveAttribute("rel", /noopener/);
@@ -152,7 +163,8 @@ test("Selected work shows Rusokh and two attributed Noon cases, each case folded
   await page.goto("/");
   const work = page.locator('section[data-chapter="work"]');
   await expect(work.locator("h3").first()).toHaveText("Rusokh");
-  await expect(work).toContainText("A project that grew into a full platform");
+  await expect(work).toContainText(siteContent.work[0].kicker);
+  await expect(work).toContainText(siteContent.work[0].line);
   for (const id of siteContent.workSection.noonCases) {
     const p = siteContent.noon.projects.find((x) => x.id === id)!;
     const article = work.locator(`article#${id}`);
@@ -163,8 +175,8 @@ test("Selected work shows Rusokh and two attributed Noon cases, each case folded
     await expect(article).toContainText(p.summary);
     await expect(await fold(page, id)).not.toHaveAttribute("open", "");
   }
-  // The full case is in the HTML, just folded: the strip's ten screens exist.
-  await expect(work.locator("article#noon-mcit-genai [data-strip] li")).toHaveCount(10);
+  // The full case is in the HTML, just folded: the strip's eight screens exist.
+  await expect(work.locator("article#noon-mcit-genai [data-strip] li")).toHaveCount(8);
   await expect(work.locator("article#noon-mcit-genai [data-strip]")).toBeHidden();
 });
 
