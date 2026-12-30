@@ -72,7 +72,7 @@
     { "label": "Web", "items": "Next.js, React, Node.js, FastAPI, Tailwind CSS, OAuth 2.0" },
     { "label": "Data", "items": "PostgreSQL, Redis, pgvector, pandas, NumPy, scikit-learn" },
     { "label": "AWS", "items": "S3, CloudFront, EC2, VPC, Lambda, API Gateway, RDS, DynamoDB, IAM" },
-    { "label": "DevOps", "items": "Docker, GitHub Actions, CI/CD, Vercel, Git" },
+    { "label": "DevOps", "items": "Docker, GitHub Actions, CI/CD, Git" },
     { "label": "Languages", "items": "Arabic (native), English (professional)" }
   ],
   "certifications": [

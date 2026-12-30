@@ -132,7 +132,7 @@ Python, TypeScript, JavaScript, SQL. LLMs, RAG, LangChain, LangGraph, CrewAI,
 AutoGen, MCP, LLM-as-judge evaluation, AgentOps. Next.js, React, Tailwind,
 FastAPI, Node, Drizzle. PostgreSQL, pgvector, Redis. AWS
 services I have used: S3, CloudFront, EC2, VPC, Lambda, API Gateway, RDS,
-DynamoDB, IAM. Vercel, Docker, GitHub Actions, OAuth 2.0 integrations.
+DynamoDB, IAM. Docker, GitHub Actions, OAuth 2.0 integrations.
 
 ## Education and certifications
 BSc Computer Science, Imam Muhammad ibn Saud Islamic University (IMSIU).

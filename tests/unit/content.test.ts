@@ -28,6 +28,7 @@ const CONFIDENTIAL = [
   // Not secrets: Yousef asked for these to be dropped from the CV and the site.
   /\bconvex\b/i,
   /\bsupabase\b/i,
+  /\bvercel\b/i,
   /Citadel/i,
   /ZenHR/i,
   /Noon Admin/i,
