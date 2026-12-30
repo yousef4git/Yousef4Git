@@ -50,7 +50,7 @@ test('fits one page', () => assert.equal(built.pages, 1));
 
 test('sections come in order', () => {
   let at = -1;
-  for (const s of ['Yousef Alshuwayi', 'AI Engineer', 'SUMMARY', 'EXPERIENCE', 'SKILLS', 'CERTIFICATIONS', 'EDUCATION']) {
+  for (const s of ['Yousef Alshuwayi', 'AI Engineer', 'SUMMARY', 'EXPERIENCE', 'CERTIFICATIONS', 'EDUCATION', 'SKILLS']) {
     const i = text.indexOf(s, at + 1);
     assert.ok(i > at, `${s} missing or out of order`);
     at = i;

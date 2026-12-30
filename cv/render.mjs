@@ -47,9 +47,9 @@ export function renderHTML(cv, css) {
 <main>
 ${section('SUMMARY', `<p>${esc(cv.summary)}</p>`)}
 ${section('EXPERIENCE', experience)}
-${section('SKILLS', skills)}
 ${section('CERTIFICATIONS', certs)}
 ${section('EDUCATION', education)}
+${section('SKILLS', skills)}
 </main>
 </body></html>
 `;
