@@ -23,24 +23,22 @@ export async function buildCV({ out = PUBLIC_CV, cv = JSON.parse(read('data', 'c
   const html = renderHTML(cv, read('template', 'cv.css'));
   const work = fs.mkdtempSync(path.join(fs.realpathSync(process.env.TMPDIR || '/tmp'), 'cv-build-'));
   const tmpPdf = path.join(work, NAME);
-  const browser = await chromium.launch();
+  let browser;
   try {
+    browser = await chromium.launch();
     const page = await browser.newPage();
     await page.setContent(html, { waitUntil: 'load' });
     await page.pdf({ path: tmpPdf, format: 'A4', printBackground: true, tagged: true, preferCSSPageSize: true });
+    const { pages, text } = pdfInfo(tmpPdf);
+    if (pages !== 1) throw new Error(`The CV is ${pages} pages; it must fit on 1 page`);
+    fs.mkdirSync(out, { recursive: true });
+    const pdfPath = path.join(out, NAME);
+    fs.copyFileSync(tmpPdf, pdfPath);
+    return { pdfPath, pages, text };
   } finally {
-    await browser.close();
-  }
-  const { pages, text } = pdfInfo(tmpPdf);
-  if (pages !== 1) {
+    await browser?.close();
     fs.rmSync(work, { recursive: true, force: true });
-    throw new Error(`The CV is ${pages} pages; it must fit on 1 page`);
   }
-  fs.mkdirSync(out, { recursive: true });
-  const pdfPath = path.join(out, NAME);
-  fs.copyFileSync(tmpPdf, pdfPath);
-  fs.rmSync(work, { recursive: true, force: true });
-  return { pdfPath, pages, text };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

@@ -71,7 +71,33 @@ test('PDF links are exactly the expected targets', () => {
   assert.deepEqual([...new Set(found.map(norm))].sort(), LINKS.map(norm).sort());
 });
 
+test('PDF is tagged and titled', () => {
+  const info = tool('pdfinfo', built.pdfPath);
+  assert.match(info, /^Tagged:\s+yes$/m);
+  assert.match(info, /^Title:\s+Yousef Alshuwayi, AI Engineer, CV$/m);
+});
+
+test('link labels point at their own URLs', () => {
+  const cv = JSON.parse(fs.readFileSync(path.join(root, 'cv', 'data', 'cv.json'), 'utf8'));
+  const html = renderHTML(cv, '');
+  const pairs = {
+    'LinkedIn': 'https://linkedin.com/in/yousefalshuwayi',
+    'GitHub': 'https://github.com/Yousef4Git',
+    'youusef.com': 'https://youusef.com',
+    'MCIT × Noon generative AI learning platform': 'https://noonai.noon.edu.sa/',
+    "edition for Palestine's Ministry of Telecommunications and Digital Economy": 'https://noonai.noon.edu.sa/mtde',
+    'training portal': 'https://trainingat.noon.edu.sa/',
+    'live learning platform': 'https://rusokh.com',
+  };
+  for (const [label, href] of Object.entries(pairs)) {
+    const esc = label.replaceAll("'", '&#39;');
+    const re = new RegExp(`<a href="${href.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}">(${label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}|${esc.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})</a>`);
+    assert.match(html, re, `${label} is not linked to ${href}`);
+  }
+});
+
 test('copy is clean', () => {
+  assert.doesNotMatch(text, /1,800\+/);
   assert.deepEqual(findViolations(text), []);
   assert.doesNotMatch(text, /bilingual|Arabic\/English|course platform/i);
 });
@@ -113,5 +139,8 @@ test('buildCV rejects a CV that spills to a second page', async () => {
   const cv = JSON.parse(fs.readFileSync(path.join(root, 'cv', 'data', 'cv.json'), 'utf8'));
   const filler = Array.from({ length: 40 }, (_, i) => ({ text: `Extra bullet number ${i} to force a second page.` }));
   cv.experience[0].bullets.push(...filler);
+  const pdf = path.join(dir, NAME);
+  const before = fs.readFileSync(pdf);
   await assert.rejects(buildCV({ out: dir, cv }), /\d+ pages/);
+  assert.ok(before.equals(fs.readFileSync(pdf)), 'the good PDF was changed by a failed build');
 });
