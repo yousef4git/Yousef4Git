@@ -33,7 +33,7 @@ test("glass navbar links the five stops and the skip link goes to the work", asy
 
 test("every legacy anchor still resolves", async ({ page }) => {
   await page.goto("/");
-  for (const id of ["hero", "work", "experience", "noon", "ghrs", "yax", "teaching", "method", "credentials", "contact"]) {
+  for (const id of ["hero", "work", "experience", "noon", "yax", "teaching", "method", "credentials", "contact"]) {
     await expect(page.locator(`#${id}`), id).toHaveCount(1);
   }
 });
@@ -147,7 +147,7 @@ test("content is visible with reduced motion", async ({ browser }) => {
   const page = await ctx.newPage();
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Yousef Alshuwayi" })).toBeVisible();
-  for (const name of ["Rusokh", "Noon Academy", "GHRS Ventures", "Operational leadership"]) {
+  for (const name of ["Rusokh", "Noon Academy", "Operational leadership"]) {
     const h = page.getByRole("heading", { name, exact: true }).first();
     await h.scrollIntoViewIfNeeded();
     await expect(h).toBeVisible();

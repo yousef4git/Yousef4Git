@@ -1,5 +1,5 @@
 // Every word the site renders lives here. Facts about the Noon work come from
-// the October 2026 handoff pack; the Rusokh, GHRS, teaching and YAX descriptions
+// the October 2026 handoff pack; the Rusokh, teaching and YAX descriptions
 // are the ones Yousef supplied and approved in the October 2026 copy review.
 // Keep the voice plain: no em dashes, no comparisons with other people, one
 // sentence per claim and no sentence whose only job is to qualify the one
@@ -379,8 +379,7 @@ export function noonProjectById(id: string): NoonProject {
   return p;
 }
 
-// Rusokh leads Selected work, GHRS is an Experience row, and the site itself
-// is the small demonstration beside the contact block.
+// Rusokh leads Selected work, and the site itself is the small demonstration beside the contact block.
 const work: readonly WorkRow[] = [
   {
     id: "rusokh",
@@ -398,19 +397,6 @@ const work: readonly WorkRow[] = [
     },
     href: "https://rusokh.com",
     cta: "Visit rusokh.com",
-    action: null,
-  },
-  {
-    id: "consulting",
-    kicker: "Co-Founder, AI & software consulting",
-    meta: "Jan 2025 to Jul 2026",
-    title: "GHRS Ventures",
-    logo: "/media/ghrs-logo.png",
-    logoAlt: "GHRS",
-    line: "I built and launched software for Saudi businesses through GHRS. I also delivered an education AI system with rule-based decisions and human review, and advised a freight company on its AI architecture.",
-    preview: null,
-    href: "https://ghrs.sa",
-    cta: "Visit ghrs.sa",
     action: null,
   },
   {
@@ -492,12 +478,6 @@ export const siteContent = {
       close: "Hide additional work",
       projects: ["noon-ops-hr-integration", "noon-ai-week"] as const,
     },
-    // Two lines from the GHRS work, scoped exactly: one workflow, approximate
-    // counts, no derived saving, no client named.
-    ghrsHighlights: [
-      "Reduced one workflow from about 71 model calls to about 5 through caching.",
-      "Kept student-risk scoring rule based, with AI used for Arabic text and messages approved by a person.",
-    ],
     toolkit: {
       label: "Core tools",
       items: "Python · TypeScript · React · Next.js · FastAPI · PostgreSQL · AWS",

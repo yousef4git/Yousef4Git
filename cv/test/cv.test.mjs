@@ -17,7 +17,6 @@ const textOf = (pdf) => tool('pdftotext', '-layout', pdf, '-');
 const EXPERIENCE = [
   'AI Systems Engineer | Noon Academy | Jun 2026 - Dec 2026',
   'Founder | Rusokh | Jan 2026 - Present',
-  'Co-Founder, AI and Software Consulting | GHRS Ventures | Jan 2025 - Jul 2026',
   'Computer Science Instructor | Shaguf | Jan 2022 - Jan 2026',
   'Staff Manager, Riyadh Metro Launch | YAX | Nov 2023 - May 2025',
 ];

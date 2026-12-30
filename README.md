@@ -19,12 +19,10 @@
 
 I am an AI engineer in Riyadh, AWS Certified Solutions Architect and AWS Certified AI Business Strategist, and the founder of **Rusokh**, a live platform where instructors publish their courses, with 3,000+ students in total. From June 2026 to December 2026 I was an AI Systems Engineer at Noon Academy, where I turned day-to-day operational problems into working tools: a training portal the team runs themselves, a daily HR data integration, a student generative AI platform with its learning content, and hands-on AI sessions for students. I work with the people using each system, then build, test, improve and hand it over.
 
-I also co-founded **GHRS Ventures**, an AI and software consulting venture. I built and launched software for Saudi businesses through GHRS, delivered an education AI system with rule-based decisions and human review, and advised a freight company on its AI architecture.
-
 I have taught computer science courses to **2,000+ students**, with a 4.9/5 learner rating. Before engineering I managed the deployment of **1,500 staff across 85 Riyadh Metro stations** in one month for the launch. I was selected 1 of 66 for **Apple's AI program**.
 
 ```
-Operations at national scale → computer science and AI → consulting → Noon Academy.
+Operations at national scale → computer science and AI → Noon Academy.
 ```
 
 > I keep AI out of the parts where plain rules are safer.
@@ -81,9 +79,7 @@ AWS services I have used: S3, CloudFront, EC2, VPC, Lambda, API Gateway, RDS, Dy
 
 | Project                          | What it is                                                                          | Status      |
 | -------------------------------- | ----------------------------------------------------------------------------------- | ----------- |
-| **Risk-triage system**           | Document intake and risk scoring for an education platform. Rules score, AI handles only the Arabic text. Paid client work. | ✅ Delivered |
 | [**Rusokh**](https://rusokh.com) | The platform I founded, live and in use: instructors in different fields publish their courses, with payments and video delivery. 3,000+ students in total. | 🟢 Live      |
-| **GHRS** غرس                     | Client work for Saudi businesses: rebuilt websites, automated WhatsApp Business, connected internal tools to customer channels. | ✅ Delivered |
 
 ---
 

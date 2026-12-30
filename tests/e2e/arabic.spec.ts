@@ -70,7 +70,7 @@ test("the Arabic page renders every chapter, the legacy anchors and the folds", 
   await page.goto("/ar");
   const ids = await page.locator("section[data-chapter]").evaluateAll((els) => els.map((e) => e.id));
   expect(ids).toEqual([...siteContent.chapters]);
-  for (const id of ["noon", "ghrs", "yax", "method", "credentials", "contact", "noon-training-development", "noon-ops-hr-integration", "noon-mcit-genai", "noon-ai-week"]) {
+  for (const id of ["noon", "yax", "method", "credentials", "contact", "noon-training-development", "noon-ops-hr-integration", "noon-mcit-genai", "noon-ai-week"]) {
     await expect(page.locator(`#${id}`), id).toHaveCount(1);
   }
   const nav = page.locator('nav[aria-label="أقسام الموقع"] a[data-nav-link]');

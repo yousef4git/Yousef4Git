@@ -29,6 +29,8 @@ const CONFIDENTIAL = [
   /\bconvex\b/i,
   /\bsupabase\b/i,
   /\bvercel\b/i,
+  /\bGHRS\b/i,
+  /freight/i,
   /Citadel/i,
   /ZenHR/i,
   /Noon Admin/i,
@@ -37,7 +39,6 @@ const CONFIDENTIAL = [
   /\bTalah\b/i,
   /400,000/,
   /400k/i,
-  /FREIGHTLX/i,
   /classroom pilot/i,
   /pilot next/i,
 ];
@@ -371,23 +372,17 @@ describe("credentials and contact", () => {
     expect(hero.cta.work).toBe("#work");
   });
 
-  it("frames GHRS as the venture, with the supplied descriptions and 85 Metro stations", () => {
-    const ghrs = siteContent.work.find((w) => w.id === "consulting")!;
-    expect(ghrs.title).toBe("GHRS Ventures");
-    expect(ghrs.kicker).toBe("Co-Founder, AI & software consulting");
-    expect(ghrs.meta).toBe("Jan 2025 to Jul 2026");
-    expect(ghrs.line).toContain("I built and launched software for Saudi businesses through GHRS.");
-    expect(ghrs.line).toContain("advised a freight company on its AI architecture");
+  it("keeps the supplied teaching figure and 85 Metro stations", () => {
     expect(siteContent.teaching.lines[0]).toContain("2,000+ students");
     expect(siteContent.yax.lines[0]).toContain("1,500 staff across 85 Riyadh Metro stations");
     expect(siteContent.yax.figure[1]).toEqual({ value: "85", label: "stations" });
   });
 
-  it("scopes the GHRS highlights to one workflow with approximate counts", () => {
-    const [calls, scoring] = siteContent.experience.ghrsHighlights;
-    expect(calls).toBe("Reduced one workflow from about 71 model calls to about 5 through caching.");
-    expect(scoring).toMatch(/rule based/);
-    expect(JSON.stringify(siteContent.experience)).not.toMatch(/\d+%|saved|saving/i);
+  it("carries no GHRS row in either language", () => {
+    for (const c of [siteContent, siteContentAr]) {
+      expect(c.work.map((w) => w.id)).toEqual(["rusokh", "site"]);
+      expect(JSON.stringify(c)).not.toMatch(/GHRS|شحن/i);
+    }
   });
 
   // Yousef's own framing (2026-10-29): Rusokh is a project that kept

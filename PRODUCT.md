@@ -40,7 +40,7 @@ Emotionally the page should feel like meeting a calm engineer who has done the w
 ## Design Principles
 
 1. **Evidence over adjectives.** Show the thing: real screens, real photos, real counts with their qualifiers. Cut any sentence that only describes a quality.
-2. **Every number keeps its context.** Teaching figures stay teaching figures (the platform is not named, by Yousef's choice), YAX figures stay YAX's, GHRS results stay one workflow's, and each Noon case is attributed to Noon Academy. The employer is a chapter, not the identity. Rusokh is the platform he founded, a project that kept improving until it became a live platform.
+2. **Every number keeps its context.** Teaching figures stay teaching figures (the platform is not named, by Yousef's choice), YAX figures stay YAX's, and each Noon case is attributed to Noon Academy. The employer is a chapter, not the identity. Rusokh is the platform he founded, a project that kept improving until it became a live platform.
 3. **One memorable move per chapter.** The "How I work" line that draws through four stations, the MCIT screen strip, the AI Week artwork. Everything around the move stays quiet.
 4. **Honest hierarchy.** Title in gold, way of working in stone. Status labels say "initial build" when that is what it is.
 5. **Leave one question open.** Each chapter stops before the full inventory so the interview has somewhere to go. Full cases sit behind one native disclosure each, open to keyboards, screen readers and old links.

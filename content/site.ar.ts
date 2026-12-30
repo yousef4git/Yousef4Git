@@ -90,19 +90,6 @@ export const siteContentAr: SiteContent = {
       action: null
     },
     {
-      id: "consulting",
-      kicker: "شريك مؤسس، استشارات الذكاء الاصطناعي والبرمجيات",
-      meta: "من يناير 2025 إلى يوليو 2026",
-      title: "GHRS Ventures",
-      logo: "/media/ghrs-logo.png",
-      logoAlt: "GHRS",
-      line: "بنيت وأطلقت برمجيات لأعمال سعودية من خلال GHRS. وقدمت أيضًا نظامًا تعليميًا بالذكاء الاصطناعي يعتمد قرارات قائمة على قواعد ومراجعة بشرية، وقدمت استشارات لشركة شحن حول معمارية حلول الذكاء الاصطناعي لديها.",
-      preview: null,
-      href: "https://ghrs.sa",
-      cta: "زيارة ghrs.sa",
-      action: null
-    },
-    {
       id: "site",
       kicker: "موقع شخصي مدعوم بالذكاء الاصطناعي",
       meta: null,
@@ -126,10 +113,6 @@ export const siteContentAr: SiteContent = {
         "noon-ai-week"
       ]
     },
-    ghrsHighlights: [
-      "خفضت استدعاءات النموذج في أحد مسارات العمل من نحو 71 إلى نحو 5 باستخدام التخزين المؤقت.",
-      "أبقيت احتساب مخاطر الطلاب قائمًا على قواعد، واستخدمت الذكاء الاصطناعي للنص العربي، مع اعتماد الرسائل بشريًا."
-    ],
     toolkit: {
       label: "أدوات أستخدمها",
       items: "Python · TypeScript · React · Next.js · FastAPI · PostgreSQL · AWS"

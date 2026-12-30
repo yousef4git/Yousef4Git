@@ -9,19 +9,16 @@ import ChapterHead from "@/components/ChapterHead";
 import Disclosure from "@/components/Disclosure";
 import ProjectBlock from "@/components/noon/ProjectBlock";
 
-const LINK =
-  "mt-4 inline-block text-sm font-medium text-gold underline-offset-4 transition-colors hover:text-gold-bright hover:underline";
 const ROW = "scroll-mt-24 border-t border-bone/10 py-10 md:py-14";
 const GRID = "grid grid-cols-1 gap-y-5 md:grid-cols-12 md:gap-x-8";
 
-// Three ruled rows, newest first: Noon Academy, the consulting venture,
-// the operations years. Each row is a title column and one paragraph; the
-// Noon row keeps its two remaining cases and the hackathon behind one fold.
+// Two ruled rows, newest first: Noon Academy, then the operations years.
+// Each row is a title column and one paragraph; the Noon row keeps its two
+// remaining cases and the hackathon behind one fold.
 export default function Experience() {
   const container = useRef<HTMLElement>(null);
   const content = useContent();
-  const { experience, noon, work, yax } = content;
-  const ghrs = work.find((w) => w.id === "consulting")!;
+  const { experience, noon, yax } = content;
   const more = experience.noonMore.projects.map((id) => pickProject(content, id));
 
   useGSAP(
@@ -107,36 +104,6 @@ export default function Experience() {
                 </div>
               </div>
             </Disclosure>
-          </article>
-
-          {/* GHRS Ventures: the co-founded consulting venture. */}
-          <article id="ghrs" data-exp-row className={ROW}>
-            <div className={GRID}>
-              <div data-exp-copy className="md:col-span-4">
-                <span className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl bg-bone p-1.5">
-                  <Image src={ghrs.logo!} alt={ghrs.logoAlt ?? ""} width={96} height={96} className="h-full w-full object-contain" />
-                </span>
-                <h3 className="mt-5 font-display text-3xl leading-tight text-bone md:text-4xl">{ghrs.title}</h3>
-                <p className="mt-2 text-sm text-bone/80">{ghrs.kicker}</p>
-                {ghrs.meta && <p className="mt-0.5 text-sm text-stone">{ghrs.meta}</p>}
-              </div>
-              <div data-exp-copy className="md:col-span-8">
-                <p className="max-w-prose text-lg leading-relaxed text-bone/90">{ghrs.line}</p>
-                <ul className="mt-5 max-w-prose space-y-2.5">
-                  {experience.ghrsHighlights.map((h) => (
-                    <li key={h} className="relative ps-4 text-sm leading-relaxed text-stone">
-                      <span aria-hidden className="absolute start-0 top-[0.6em] h-1 w-1 rounded-full bg-gold" />
-                      {h}
-                    </li>
-                  ))}
-                </ul>
-                {ghrs.href && (
-                  <a href={ghrs.href} target="_blank" rel="noopener noreferrer" className={LINK}>
-                    {ghrs.cta}
-                  </a>
-                )}
-              </div>
-            </div>
           </article>
 
           {/* YAX: the operations years, with their three figures. */}
