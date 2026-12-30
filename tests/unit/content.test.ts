@@ -25,6 +25,9 @@ const HEDGES = [
 // Noon stay out of everything public: the page, the chat grounding, the
 // README and the CV data. Named clients and the Apple applicant count go too.
 const CONFIDENTIAL = [
+  // Not secrets: Yousef asked for these to be dropped from the CV and the site.
+  /\bconvex\b/i,
+  /\bsupabase\b/i,
   /Citadel/i,
   /ZenHR/i,
   /Noon Admin/i,

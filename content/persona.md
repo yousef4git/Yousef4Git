@@ -49,7 +49,7 @@ and record assessments. The training team sets up cohorts, updates content,
 reviews results and exports reports without needing engineering for normal
 programme changes. The portal sends each trainee's final result, passed or
 failed, to the main database and the HR system. After launch I worked through
-the team's feedback and addressed 26 documented points in five days. Stack: React, TypeScript, Vite, Express, Supabase and
+the team's feedback and addressed 26 documented points in five days. Stack: React, TypeScript, Vite, Express and
 PostgreSQL, Replit. Public site: https://trainingat.noon.edu.sa/
 
 ### Ops-to-HR placement integration (live and handed over)
@@ -108,7 +108,7 @@ Communications and Information Technology and supported by Replit.
   same walls on every platform I taught on. It started as a small project and
   kept improving, release after release. Today it is a live platform where
   multiple instructors in different fields publish their courses, with payments
-  and video delivery, built on Next.js and Convex, and 3,000+ students in total.
+  and video delivery, built on Next.js, and 3,000+ students in total.
   I signed contracts with the instructors who teach on it.
 - Built Trayath in Apple's AI program (selected 1 of 66), an assistant for
   day-to-day financial decisions.
@@ -130,7 +130,7 @@ Communications and Information Technology and supported by Replit.
 ## Skills
 Python, TypeScript, JavaScript, SQL. LLMs, RAG, LangChain, LangGraph, CrewAI,
 AutoGen, MCP, LLM-as-judge evaluation, AgentOps. Next.js, React, Tailwind,
-FastAPI, Node, Convex, Drizzle. PostgreSQL, pgvector, Redis, Supabase. AWS
+FastAPI, Node, Drizzle. PostgreSQL, pgvector, Redis. AWS
 services I have used: S3, CloudFront, EC2, VPC, Lambda, API Gateway, RDS,
 DynamoDB, IAM. Vercel, Docker, GitHub Actions, OAuth 2.0 integrations.
 

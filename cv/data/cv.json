@@ -37,7 +37,7 @@
       "dates": "Jan 2026 - Present",
       "bullets": [
         {
-          "text": "Built and launched a live learning platform where instructors publish their courses, with payments and video delivery (Next.js, Convex).",
+          "text": "Built and launched a live learning platform where instructors publish their courses, with payments and video delivery (Next.js).",
           "links": [{ "text": "live learning platform", "href": "https://rusokh.com" }]
         },
         { "text": "Signed contracts with multiple instructors in different fields, reaching 3,000+ students in total." }
@@ -70,7 +70,7 @@
     { "label": "AI", "items": "LLMs, RAG, AI agents, Prompt engineering, LangChain, LangGraph, CrewAI, AutoGen, MCP, LLM evaluation" },
     { "label": "Programming", "items": "Python, TypeScript, JavaScript, SQL" },
     { "label": "Web", "items": "Next.js, React, Node.js, FastAPI, Tailwind CSS, OAuth 2.0" },
-    { "label": "Data", "items": "PostgreSQL, Supabase, Convex, Redis, pgvector, pandas, NumPy, scikit-learn" },
+    { "label": "Data", "items": "PostgreSQL, Redis, pgvector, pandas, NumPy, scikit-learn" },
     { "label": "AWS", "items": "S3, CloudFront, EC2, VPC, Lambda, API Gateway, RDS, DynamoDB, IAM" },
     { "label": "DevOps", "items": "Docker, GitHub Actions, CI/CD, Vercel, Git" },
     { "label": "Languages", "items": "Arabic (native), English (professional)" }

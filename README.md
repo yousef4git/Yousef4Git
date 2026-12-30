@@ -82,7 +82,7 @@ AWS services I have used: S3, CloudFront, EC2, VPC, Lambda, API Gateway, RDS, Dy
 | Project                          | What it is                                                                          | Status      |
 | -------------------------------- | ----------------------------------------------------------------------------------- | ----------- |
 | **Risk-triage system**           | Document intake and risk scoring for an education platform. Rules score, AI handles only the Arabic text. Paid client work. | ✅ Delivered |
-| [**Rusokh**](https://rusokh.com) | The platform I founded, live and in use: instructors in different fields publish their courses, with payments and video delivery. 3,000+ students in total. Next.js, Convex. | 🟢 Live      |
+| [**Rusokh**](https://rusokh.com) | The platform I founded, live and in use: instructors in different fields publish their courses, with payments and video delivery. 3,000+ students in total. Next.js. | 🟢 Live      |
 | **GHRS** غرس                     | Client work for Saudi businesses: rebuilt websites, automated WhatsApp Business, connected internal tools to customer channels. | ✅ Delivered |
 
 ---
