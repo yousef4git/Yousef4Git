@@ -230,7 +230,7 @@ describe("voice", () => {
     for (const t of sources) {
       expect(t).not.toMatch(/bilingual|ثنائية اللغة|Arabic\/English|course platform/i);
     }
-    const present = [...sources, read("PRODUCT.md"), read("app/api/chat/route.ts")];
+    const present = [...sources, read("docs/PRODUCT.md"), read("app/api/chat/route.ts")];
     for (const t of present) {
       expect(t).not.toMatch(/Currently AI Systems Engineer|since July 2026|منذ يوليو 2026/);
       expect(t).not.toMatch(/\b(I am|I'm|I work as|currently|now) (an? )?AI Systems Engineer at Noon/i);

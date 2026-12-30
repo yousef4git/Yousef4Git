@@ -1,50 +1,16 @@
-# OS files
+# OS and editor files
 .DS_Store
 Thumbs.db
-
-# Environment / secrets — NEVER commit (OPENAI_API_KEY, GROQ_API_KEY, HF_TOKEN)
-.env
-.env.*
-!.env.example
-
-# Python (theChatBot/)
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-env/
-*.egg-info/
-.env
-# Logs & editor
 *.log
 .vscode/
 .idea/
 
-# Brainstorming visual-companion sessions (mockups, local state)
-.superpowers/
+# Secrets: never commit
+.env
+.env.*
+!.env.example
 
-# Chatbot source — deployed to its Hugging Face Space, not to Vercel.
-# Kept out of the repo (contains personal CV files: linkedin.pdf, photos).
-theChatBot/
-
-# Private source materials in docs/: confidential, never commit
-# (client presentation, forwarded docs, source resume PDF).
-# The tracked docs/superpowers/**.md plan and spec files are unaffected.
-docs/*.pdf
-docs/*.pptx
-# The Noon handoff pack and its prompts are implementation context, never
-# published: the content lives in content/site.ts and the images in public/media/noon.
-docs/noon-portfolio-handoff/
-docs/*-Standalone.md
-docs/portfolio-experience-and-aws-prompt.md
-docs/aws-certified-*.png
-Untitled
-# The October 2026 editorial handoff pack and the content export it was built
-# from: private review material, never published. The copy lives in content/site.ts.
-portfolio-claude-handoff/
-portfolio-content-export.md
-
-# Next.js
+# Dependencies and builds
 node_modules/
 .next/
 out/
@@ -56,15 +22,21 @@ next-env.d.ts
 /playwright-report/
 /lighthouse.json
 
-# Raw certificate/media sources: personal documents, stay local like theChatBot/.
-# The published subset is the web derivatives in public/media/.
-Certificates/
+# Local tooling state
 .vercel
-
-# Claude Code local tooling state: session settings, agent/skill caches.
 .claude/
 .agents/
 skills-lock.json
-
-# Impeccable local state: critique snapshots and hook cache stay on this machine.
 .impeccable/
+.superpowers/
+
+# Private source material: original certificates, handoff packs and the old
+# chatbot live outside this repo. These rules stop them being committed if they
+# are ever copied back in.
+/Certificates/
+/theChatBot/
+/portfolio-claude-handoff/
+/portfolio-content-export.md
+/docs/*
+!/docs/PRODUCT.md
+!/docs/DESIGN.md

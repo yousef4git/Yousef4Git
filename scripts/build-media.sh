@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
-# Regenerates web-ready derivatives in public/media/ from Certificates/ sources.
+# Regenerates web-ready derivatives in public/media/ from the private source
+# folder, which is kept outside this repo.
+# Usage: scripts/build-media.sh /path/to/Certificates
 set -euo pipefail
+SRC="$(cd "${1:?Usage: scripts/build-media.sh /path/to/Certificates}" && pwd)"
 cd "$(dirname "$0")/.."
-SRC="Certificates"
 OUT="public/media"
 mkdir -p "$OUT" public/cv
 
@@ -38,19 +40,13 @@ render "$SRC/Apple Academy/APPLE DEVOLOPER ACADEMY.pdf"                        "
 ffmpeg -y -i "$OUT/cert-apple-raw.png" \
   -vf "drawbox=x=280:y=835:w=500:h=65:color=white@1:t=fill,drawbox=x=1670:y=835:w=480:h=70:color=white@1:t=fill,crop=2339:1560:0:50,scale=1600:-2" \
   -q:v 3 "$OUT/cert-apple.jpg" && rm "$OUT/cert-apple-raw.png"
-render "$SRC/KAUST/KAUST.pdf"                                                 "$OUT/cert-kaust.png"
-render "$SRC/KAUST/Coursera 1.pdf"                                            "$OUT/cert-coursera-1.png"
-render "$SRC/KAUST/Coursera 2.pdf"                                            "$OUT/cert-coursera-2.png"
-render "$SRC/SDAIA /شهادة اجتياز_1772585415820.pdf"                            "$OUT/cert-sdaia.png"
 
 # Badges and logo used as-is.
 cp "$SRC/CDMP /CDMP badge.png"                              "$OUT/cert-cdmp-badge.png"
 cp "$SRC/mckinsey/mckinsey-org-forward-program badge.png"   "$OUT/cert-mckinsey-badge.png"
 cp "$SRC/noon-logo.png"                                     "$OUT/noon-logo.png"
 
-# The served CV is public/cv/Yousef-Alshuwayi-AI-Engineer.pdf, a copy of the
-# generator's output: run `node cv/build.mjs --role=ai_engineer` and copy
-# cv/output/Yousef-Alshuwayi-AI-Engineer.pdf there after every content change.
+# The CV is not built here: `node cv/build.mjs` writes it to public/cv/.
 # The Noon chapter images are copied as supplied into public/media/noon/ (the
 # training photo resized to 2000px wide, the AI Week artwork to 1200px wide).
 
