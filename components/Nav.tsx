@@ -35,7 +35,7 @@ export default function Nav() {
 
   // Active-section highlight. IntersectionObserver reads live layout, so it
   // stays correct however tall a chapter becomes: whichever section crosses
-  // the viewport's centre band wins. The hero lights nothing; chapters
+  // the viewport's centre band wins. The hero and About light nothing; chapters
   // without a stop keep the previous one lit.
   useEffect(() => {
     const spy = Object.fromEntries(links.map((l) => [l.href.slice(1), l.href]));
@@ -58,12 +58,12 @@ export default function Nav() {
         for (const e of entries) {
           if (!e.isIntersecting) continue;
           const id = e.target.id;
-          setActive(id === "hero" ? null : (spy[id] ?? null));
+          setActive(id === "hero" || id === "about" ? null : (spy[id] ?? null));
         }
       },
       { rootMargin: "-45% 0px -45% 0px" }
     );
-    ["hero", ...Object.keys(spy)].forEach((id) => {
+    ["hero", "about", ...Object.keys(spy)].forEach((id) => {
       const el = document.getElementById(id);
       if (el) io.observe(el);
     });

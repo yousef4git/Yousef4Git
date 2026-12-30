@@ -104,7 +104,7 @@ export default function Hero() {
             >
               {content.tagline}
             </p>
-            {/* The two professional certifications, each a link to its own
+            {/* The three professional certifications, each a link to its own
                 record. Programmes are listed in the Credentials chapter. */}
             <ol className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center md:justify-start">
               {credentials.map((c) => (

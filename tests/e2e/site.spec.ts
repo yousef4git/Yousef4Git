@@ -38,7 +38,7 @@ test("every legacy anchor still resolves", async ({ page }) => {
   }
 });
 
-// The two professional certifications are the hero's proof. Both must be
+// The three professional certifications are the hero's proof. All must be
 // readable before any scroll, on a laptop and on a phone, with no sideways
 // overflow and no interaction.
 for (const [name, viewport] of [
@@ -77,6 +77,14 @@ test("About sits between the hero and the work and reads the three paragraphs", 
   const box = await about.boundingBox();
   expect(box!.y).toBeGreaterThan(hero!.y);
   expect(box!.y).toBeLessThan(work!.y);
+});
+
+test("no nav link is lit while About is in view", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#work").scrollIntoViewIfNeeded();
+  await expect(page.locator('nav[aria-label="Sections"] a[aria-current]')).toHaveCount(1);
+  await page.evaluate(() => document.getElementById("about")!.scrollIntoView({ block: "center" }));
+  await expect(page.locator('nav[aria-label="Sections"] a[aria-current]')).toHaveCount(0);
 });
 
 test("the hero links the work, the email, the CV and LinkedIn", async ({ page }) => {

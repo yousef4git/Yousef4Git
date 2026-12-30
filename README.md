@@ -24,7 +24,7 @@ I also co-founded **GHRS Ventures**, an AI and software consulting venture. I bu
 I have taught computer science courses to **2,000+ students**, with a 4.9/5 learner rating. Before engineering I managed the deployment of **1,500 staff across 85 Riyadh Metro stations** in one month for the launch. I was selected 1 of 66 for **Apple's AI program**.
 
 ```
-Operations at national scale → computer science and AI → consulting → Noon Academy → Rusokh.
+Operations at national scale → computer science and AI → consulting → Noon Academy.
 ```
 
 > I keep AI out of the parts where plain rules are safer.
@@ -68,6 +68,8 @@ Operations at national scale → computer science and AI → consulting → Noon
 ![Anthropic](https://img.shields.io/badge/Anthropic%20Claude-%23191919.svg?style=for-the-badge&logoColor=white)
 
 **Infrastructure**
+
+AWS services I have used: S3, CloudFront, EC2, VPC, Lambda, API Gateway, RDS, DynamoDB, IAM.
 
 ![Docker](https://img.shields.io/badge/Docker-%232496ED.svg?style=for-the-badge&logo=docker&logoColor=white)
 ![AWS](https://img.shields.io/badge/AWS-%23232F3E.svg?style=for-the-badge&logo=amazon-aws&logoColor=white)

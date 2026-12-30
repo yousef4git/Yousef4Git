@@ -219,8 +219,12 @@ describe("voice", () => {
     for (const t of sources) {
       expect(t).not.toMatch(/bilingual|ثنائية اللغة|Arabic\/English|course platform/i);
     }
-    for (const t of [sources[0], sources[1], sources[2]]) {
+    const present = [...sources, read("PRODUCT.md"), read("app/api/chat/route.ts")];
+    for (const t of present) {
       expect(t).not.toMatch(/Currently AI Systems Engineer|since July 2026|منذ يوليو 2026/);
+      expect(t).not.toMatch(/\b(I am|I'm|I work as|currently|now) (an? )?AI Systems Engineer at Noon/i);
+      expect(t).not.toMatch(/\b(title at Noon( Academy)? is|(I work|he works|works) at Noon)\b/i);
+      expect(t).not.toMatch(/أعمل (حاليًا )?.{0,30}في Noon/);
     }
     expect(read("README.md")).not.toMatch(/AI\+Systems\+Engineer\+at\+Noon\+Academy/);
   });
@@ -378,8 +382,8 @@ describe("credentials and contact", () => {
 
   // Yousef's own framing (2026-10-29): Rusokh is a project that kept
   // improving until it became a full platform, told through the walls he hit
-  // as an instructor; never a founder title. The teaching platform is not
-  // named anywhere public.
+  // as an instructor, and he is its founder. The earlier teaching platform is
+  // not named anywhere public.
   it("tells Rusokh as the founder's live platform, and never names the teaching platform or Shaguf", () => {
     const rusokh = siteContent.work.find((w) => w.id === "rusokh")!;
     expect(rusokh.kicker).toBe("Founder");
@@ -405,6 +409,7 @@ describe("credentials and contact", () => {
 
 describe("structured data", () => {
   it("names Rusokh as the organisation and lists the Solutions Architect credential", () => {
+    expect(personJsonLd.jobTitle).toBe("AI Engineer, Founder of Rusokh");
     expect(personJsonLd.worksFor).toEqual({ "@type": "Organization", name: "Rusokh", url: "https://rusokh.com" });
     expect(personJsonLd.hasCredential.map((c) => c.name)).toContain(
       "AWS Certified Solutions Architect - Associate, Amazon Web Services Training and Certification"

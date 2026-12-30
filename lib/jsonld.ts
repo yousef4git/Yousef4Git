@@ -1,14 +1,14 @@
 import { siteContent } from "@/content/site";
 
-// The Person record is the same on both pages: the formal title, the
-// organisation and the credentials are facts, not copy, so they do not change
+// The Person record is the same on both pages: the current title and
+// organisation (founder of Rusokh) and the credentials are facts, not copy, so they do not change
 // with the language. The Arabic name rides along as an alternate.
 export const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Yousef Alshuwayi",
   alternateName: "يوسف الشويعي",
-  jobTitle: "AI Systems Engineer",
+  jobTitle: "AI Engineer, Founder of Rusokh",
   worksFor: { "@type": "Organization", name: "Rusokh", url: "https://rusokh.com" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Imam Muhammad ibn Saud Islamic University" },
   url: siteContent.url,
