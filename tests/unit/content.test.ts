@@ -187,7 +187,7 @@ describe("confidentiality", () => {
     "content/site.ts": JSON.stringify(siteContent),
     "content/persona.md": read("content/persona.md"),
     "README.md": read("README.md"),
-    "cv/data/master.json": read("cv/data/master.json"),
+    "cv/data/cv.json": read("cv/data/cv.json"),
   };
   for (const [name, text] of Object.entries(sources)) {
     for (const pattern of CONFIDENTIAL) {

@@ -2,74 +2,48 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { loadMaster } from './lib/loadData.mjs';
-import { assembleCV } from './lib/assemble.mjs';
-import { renderHTML } from './lib/render.mjs';
+import { chromium } from '@playwright/test';
+import { renderHTML } from './render.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const CHROME = process.env.CHROME_BIN
-  || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const OUT = path.join(HERE, 'output');
-const TMP = path.join(OUT, '.tmp');
-const CSS = fs.readFileSync(path.join(HERE, 'template', 'cv.css'), 'utf8');
+const NAME = 'Yousef-Alshuwayi-AI-Engineer.pdf';
+const PUBLIC_CV = path.join(HERE, '..', 'public', 'cv');
 
-export function loadRole(key) {
-  return JSON.parse(fs.readFileSync(path.join(HERE, 'roles', `${key}.json`), 'utf8'));
-}
-export function allRoleKeys() {
-  return fs.readdirSync(path.join(HERE, 'roles'))
-    .filter(f => f.endsWith('.json')).map(f => f.replace(/\.json$/, '')).sort();
+const read = (...p) => fs.readFileSync(path.join(HERE, ...p), 'utf8');
+
+function pdfInfo(pdfPath) {
+  const run = (cmd, ...args) => spawnSync(cmd, args, { encoding: 'utf8' }).stdout || '';
+  const pages = Number(run('pdfinfo', pdfPath).match(/Pages:\s+(\d+)/)?.[1] ?? 0);
+  return { pages, text: run('pdftotext', '-layout', pdfPath, '-') };
 }
 
-export function buildOne(master, role, lang, opts = {}) {
-  fs.mkdirSync(TMP, { recursive: true });
-  const suffix = lang === 'ar' ? '-ar' : '';
-  const base = `Yousef-Alshuwayi-${role.file}${suffix}`;
-  const htmlPath = path.join(TMP, `${base}.html`);
-  const pdfPath = path.join(OUT, `${base}.pdf`);
-  fs.writeFileSync(htmlPath, renderHTML(assembleCV(master, role, lang), CSS));
-  const chrome = opts.chrome || CHROME;
-  const r = spawnSync(chrome, [
-    '--headless=new', '--disable-gpu', '--no-pdf-header-footer',
-    '--no-sandbox', '--virtual-time-budget=3000',
-    `--print-to-pdf=${pdfPath}`, `file://${htmlPath}`,
-  ], { encoding: 'utf8' });
-  if (r.status !== 0 && !fs.existsSync(pdfPath)) {
-    throw new Error(`Chrome failed for ${base}: ${r.stderr || r.error}`);
+// Renders the CV to out/<NAME>. The PDF is only published to `out` when it
+// fits on one page, so a failed build never leaves a two-page file behind.
+export async function buildCV({ out = PUBLIC_CV, cv = JSON.parse(read('data', 'cv.json')) } = {}) {
+  const html = renderHTML(cv, read('template', 'cv.css'));
+  const work = fs.mkdtempSync(path.join(fs.realpathSync(process.env.TMPDIR || '/tmp'), 'cv-build-'));
+  const tmpPdf = path.join(work, NAME);
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    await page.setContent(html, { waitUntil: 'load' });
+    await page.pdf({ path: tmpPdf, format: 'A4', printBackground: true, tagged: true, preferCSSPageSize: true });
+  } finally {
+    await browser.close();
   }
-  return { pdfPath, htmlPath };
-}
-
-export function verifyPdf(pdfPath) {
-  const text = spawnSync('pdftotext', [pdfPath, '-'], { encoding: 'utf8' }).stdout || '';
-  const info = spawnSync('pdfinfo', [pdfPath], { encoding: 'utf8' }).stdout || '';
-  const m = info.match(/Pages:\s+(\d+)/);
-  return { text, pages: m ? Number(m[1]) : 0 };
-}
-
-function parseArgs(argv) {
-  const args = { langs: ['en'], all: false, role: null };
-  for (const a of argv) {
-    if (a === '--all') args.all = true;
-    else if (a.startsWith('--role=')) args.role = a.slice(7);
-    else if (a.startsWith('--lang=')) args.langs = a.slice(7).split(',');
+  const { pages, text } = pdfInfo(tmpPdf);
+  if (pages !== 1) {
+    fs.rmSync(work, { recursive: true, force: true });
+    throw new Error(`The CV is ${pages} pages; it must fit on 1 page`);
   }
-  return args;
+  fs.mkdirSync(out, { recursive: true });
+  const pdfPath = path.join(out, NAME);
+  fs.copyFileSync(tmpPdf, pdfPath);
+  fs.rmSync(work, { recursive: true, force: true });
+  return { pdfPath, pages, text };
 }
 
-function main() {
-  const args = parseArgs(process.argv.slice(2));
-  const master = loadMaster(path.join(HERE, 'data', 'master.json'));
-  const keys = args.all ? allRoleKeys() : [args.role].filter(Boolean);
-  if (keys.length === 0) { console.error('Pass --role=<key> or --all'); process.exit(1); }
-  for (const key of keys) {
-    const role = loadRole(key);
-    for (const lang of args.langs) {
-      const { pdfPath } = buildOne(master, role, lang);
-      const { pages } = verifyPdf(pdfPath);
-      console.log(`built ${path.basename(pdfPath)} (${pages} page(s))`);
-    }
-  }
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const { pdfPath, pages } = await buildCV();
+  console.log(`built ${path.relative(process.cwd(), pdfPath)} (${pages} page)`);
 }
-
-if (import.meta.url === `file://${process.argv[1]}`) main();

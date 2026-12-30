@@ -1,0 +1,89 @@
+{
+  "name": "Yousef Alshuwayi",
+  "title": "AI Engineer",
+  "contact": [
+    { "text": "Riyadh, Saudi Arabia" },
+    { "text": "+966 50 600 7446", "href": "tel:+966506007446" },
+    { "text": "yousefalshuwayi@gmail.com", "href": "mailto:yousefalshuwayi@gmail.com" },
+    { "text": "LinkedIn", "href": "https://linkedin.com/in/yousefalshuwayi" },
+    { "text": "GitHub", "href": "https://github.com/Yousef4Git" },
+    { "text": "youusef.com", "href": "https://youusef.com" }
+  ],
+  "summary": "AI Engineer and AWS Certified Solutions Architect who designs and delivers complete platforms, from architecture to launch and handover. Built a generative AI learning platform used in two national programs, reaching 8,000+ students, and a training platform its team now runs without routine engineering support.",
+  "experience": [
+    {
+      "title": "AI Systems Engineer",
+      "company": "Noon Academy",
+      "dates": "Jun 2026 - Dec 2026",
+      "bullets": [
+        {
+          "text": "Built the MCIT × Noon generative AI learning platform for students, teachers and admins, and its learning content. It reached 7,000+ students in Saudi Arabia, who published 1,800+ projects, and closed with a ceremony for the Riyadh students who earned the certificate.",
+          "links": [{ "text": "MCIT × Noon generative AI learning platform", "href": "https://noonai.noon.edu.sa/" }]
+        },
+        {
+          "text": "Delivered an edition for Palestine's Ministry of Telecommunications and Digital Economy, reaching 1,000+ students.",
+          "links": [{ "text": "edition for Palestine's Ministry of Telecommunications and Digital Economy", "href": "https://noonai.noon.edu.sa/mtde" }]
+        },
+        {
+          "text": "Built and launched the training portal for trainees, trainers and admins, and handled 26 points of user feedback in five days. The team now runs standard cohorts without routine engineering support.",
+          "links": [{ "text": "training portal", "href": "https://trainingat.noon.edu.sa/" }]
+        },
+        { "text": "Delivered an HR integration that keeps employee records aligned with daily operations, with zero errors at go-live." }
+      ]
+    },
+    {
+      "title": "Founder",
+      "company": "Rusokh",
+      "dates": "Jan 2026 - Present",
+      "bullets": [
+        {
+          "text": "Built and launched a live learning platform where instructors publish their courses, with payments and video delivery (Next.js, Convex).",
+          "links": [{ "text": "live learning platform", "href": "https://rusokh.com" }]
+        },
+        { "text": "Signed contracts with multiple instructors in different fields, reaching 3,000+ students in total." }
+      ]
+    },
+    {
+      "title": "Co-Founder, AI and Software Consulting",
+      "company": "GHRS Ventures",
+      "dates": "Jan 2025 - Jul 2026",
+      "bullets": [
+        { "text": "Built and launched software for Saudi businesses: websites, WhatsApp Business automation and connected internal tools." },
+        { "text": "Delivered an education AI system with rule-based risk scoring and human review of every AI-written message." },
+        { "text": "Cut one workflow from about 71 AI model calls to about 5 with caching." }
+      ]
+    },
+    {
+      "title": "Computer Science Instructor",
+      "company": "Shaguf",
+      "dates": "Jan 2022 - Jan 2026",
+      "bullets": [{ "text": "Taught 1,850+ students, with a 4.9/5 learner rating." }]
+    },
+    {
+      "title": "Staff Manager, Riyadh Metro Launch",
+      "company": "YAX",
+      "dates": "Nov 2023 - May 2025",
+      "bullets": [{ "text": "Managed the deployment of 1,500 staff across 85 stations in one month. Promoted twice within a year." }]
+    }
+  ],
+  "skills": [
+    { "label": "AI", "items": "LLMs, RAG, AI agents, Prompt engineering, LangChain, LangGraph, CrewAI, AutoGen, MCP, LLM evaluation" },
+    { "label": "Programming", "items": "Python, TypeScript, JavaScript, SQL" },
+    { "label": "Web", "items": "Next.js, React, Node.js, FastAPI, Tailwind CSS, OAuth 2.0" },
+    { "label": "Data", "items": "PostgreSQL, Supabase, Convex, Redis, pgvector, pandas, NumPy, scikit-learn" },
+    { "label": "AWS", "items": "S3, CloudFront, EC2, VPC, Lambda, API Gateway, RDS, DynamoDB, IAM" },
+    { "label": "DevOps", "items": "Docker, GitHub Actions, CI/CD, Vercel, Git" },
+    { "label": "Languages", "items": "Arabic (native), English (professional)" }
+  ],
+  "certifications": [
+    { "name": "AWS Certified Solutions Architect - Associate", "rest": "Amazon Web Services, Dec 2026", "href": "https://www.credly.com/badges/29d10787-a7f7-4ef0-95dd-acb0e12e8da7" },
+    { "name": "AWS Certified AI Business Strategist (Early Adopter)", "rest": "Amazon Web Services, Oct 2026", "href": "https://www.credly.com/badges/2d8a0251-c153-4109-9181-cce562481783" },
+    { "name": "Certified Data Management Professional (CDMP), Associate", "rest": "DAMA, 2026", "href": "https://eu.credential.net/1c13a3e1-5f2d-4840-a944-afc2a1c5f720" },
+    { "name": "McKinsey Forward", "rest": "McKinsey & Company, 2026", "href": "https://www.credly.com/badges/f8b63388-6689-450b-a8e3-a55681465472" },
+    { "name": "Agentic AI Bootcamp", "rest": "SDA Academy, 2026" },
+    { "name": "Apple AI Program (selected 1 of 66)", "rest": "Apple Developer Academy and Tuwaiq, 2025" }
+  ],
+  "education": [
+    { "degree": "BSc Computer Science", "school": "Imam Muhammad ibn Saud Islamic University (IMSIU)" }
+  ]
+}

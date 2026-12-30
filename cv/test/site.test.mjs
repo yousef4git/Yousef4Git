@@ -90,10 +90,10 @@ test('persona names the degree without a graduation date', () => {
   assertUndated(read('content/persona.md'), 'content/persona.md');
 });
 
-test('cv master data carries no education dates', () => {
-  const master = JSON.parse(read('cv/data/master.json'));
-  for (const ed of master.education) {
-    assert.equal(ed.dates, undefined, `education entry has dates: ${ed.primary.en}`);
+test('cv data carries no education dates', () => {
+  const cv = JSON.parse(read('cv/data/cv.json'));
+  for (const ed of cv.education) {
+    assert.equal(ed.dates, undefined, `education entry has dates: ${ed.degree}`);
   }
 });
 
