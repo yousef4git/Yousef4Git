@@ -9,14 +9,15 @@ import ChapterHead from "@/components/ChapterHead";
 const VERIFY =
   "mt-3 inline-block text-xs font-medium text-gold underline-offset-4 hover:text-gold-bright hover:underline";
 
-// Two groups in DOM and reading order: the professional certifications as
-// equal columns (stacked rows on a phone), then the programmes. The degree
-// and the shorter courses close the chapter. Nothing is reordered by CSS.
+// Three groups in DOM and reading order: the professional certifications as
+// equal columns (stacked rows on a phone), then the programmes and a smaller
+// row of course certificates. The degree closes the chapter. Nothing is reordered by CSS.
 export default function Credentials() {
   const container = useRef<HTMLElement>(null);
   const { credentials: c, ui } = useContent();
   const certifications = c.list.filter((x) => x.category === "certification");
   const programmes = c.list.filter((x) => x.category === "programme");
+  const courses = c.list.filter((x) => x.category === "course");
 
   useGSAP(
     () => {
@@ -32,13 +33,15 @@ export default function Credentials() {
           ease: EASE.cinematic,
           scrollTrigger: { trigger: "[data-cred-primary]", start: "top 80%" },
         });
-        gsap.from("[data-cred-card]", {
-          opacity: 0,
-          y: 24,
-          stagger: 0.1,
-          duration: 0.8,
-          ease: EASE.cinematic,
-          scrollTrigger: { trigger: "[data-cred-row]", start: "top 85%" },
+        gsap.utils.toArray<HTMLElement>("[data-cred-row]").forEach((row) => {
+          gsap.from(row.querySelectorAll("[data-cred-card]"), {
+            opacity: 0,
+            y: 24,
+            stagger: 0.1,
+            duration: 0.8,
+            ease: EASE.cinematic,
+            scrollTrigger: { trigger: row, start: "top 85%" },
+          });
         });
         gsap.from("[data-cred-education], [data-cred-also]", {
           opacity: 0,
@@ -118,6 +121,39 @@ export default function Credentials() {
                   {x.year && `${ui.join.comma}${x.year}`}
                 </p>
                 {x.note && <p className="mt-2 text-sm text-gold">{x.note}</p>}
+                {x.href && (
+                  <a href={x.href} target="_blank" rel="noopener noreferrer" className={VERIFY}>
+                    {c.verifyLabel}
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+
+          <h3 className="mt-14 text-sm text-stone">{c.coursesHeading}</h3>
+          <ul
+            data-cred-row
+            className="mt-4 grid grid-cols-2 gap-x-5 gap-y-8 border-t border-bone/10 pt-8 md:grid-cols-4 md:gap-x-8"
+          >
+            {courses.map((x) => (
+              <li key={x.id} data-cred-card>
+                <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg border border-bone/10 bg-bone p-2.5">
+                  <Image
+                    src={x.img}
+                    alt={x.name}
+                    width={520}
+                    height={390}
+                    className="max-h-full w-auto object-contain"
+                    sizes="(max-width: 768px) 50vw, 260px"
+                  />
+                </div>
+                <h4 className="mt-4 text-sm leading-snug text-bone">
+                  <bdi>{x.name}</bdi>
+                </h4>
+                <p className="mt-1 text-xs text-stone">
+                  <bdi>{x.issuer}</bdi>
+                  {x.year && `${ui.join.comma}${x.year}`}
+                </p>
                 {x.href && (
                   <a href={x.href} target="_blank" rel="noopener noreferrer" className={VERIFY}>
                     {c.verifyLabel}

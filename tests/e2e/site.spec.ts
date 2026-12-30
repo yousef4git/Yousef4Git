@@ -119,7 +119,7 @@ test("the CV link serves the AI Engineer CV", async ({ page }) => {
   expect(res.status()).toBe(200);
 });
 
-test("the credentials chapter lists the three certifications first, then the programmes, then the degree", async ({ page }) => {
+test("the credentials chapter lists the three certifications first, then the programmes, the courses and the degree", async ({ page }) => {
   await page.goto("/");
   const creds = page.locator('section[data-chapter="credentials"]');
   const names = creds.locator("h4");
@@ -130,12 +130,16 @@ test("the credentials chapter lists the three certifications first, then the pro
     "Apple AI Program",
     "Agentic AI Bootcamp",
     "McKinsey Forward",
+    "Vibe Coding",
+    "Introduction to Artificial Intelligence",
+    "Data Collection and Processing with Python",
+    "Introduction to Data Science in Python",
   ]);
   await expect(creds.locator("[data-cred-primary]")).toContainText("Early Adopter");
   await expect(creds.locator("[data-cred-primary]")).toContainText("Associate");
   await expect(creds.locator("[data-cred-education]")).toContainText("BSc Computer Science");
   const links = creds.locator('a[href^="https"]');
-  await expect(links).toHaveCount(4);
+  await expect(links).toHaveCount(6);
   for (const link of await links.all()) {
     await expect(link).toHaveAttribute("target", "_blank");
     await expect(link).toHaveAttribute("rel", /noopener/);

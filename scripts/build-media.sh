@@ -40,6 +40,12 @@ render "$SRC/Apple Academy/APPLE DEVOLOPER ACADEMY.pdf"                        "
 ffmpeg -y -i "$OUT/cert-apple-raw.png" \
   -vf "drawbox=x=280:y=835:w=500:h=65:color=white@1:t=fill,drawbox=x=1670:y=835:w=480:h=70:color=white@1:t=fill,crop=2339:1560:0:50,scale=1600:-2" \
   -q:v 3 "$OUT/cert-apple.jpg" && rm "$OUT/cert-apple-raw.png"
+# Course certificates, shown small: 1200px wide JPGs.
+course() { render "$1" "$OUT/tmp-course.png" && sips -Z 1200 -s format jpeg -s formatOptions 82 "$OUT/tmp-course.png" --out "$2" >/dev/null && rm "$OUT/tmp-course.png"; }
+course "$SRC/SDAIA /شهادة اجتياز_1772585415820.pdf" "$OUT/cert-sdaia-vibe-coding.jpg"
+course "$SRC/KAUST/KAUST.pdf"                       "$OUT/cert-kaust-intro-ai.jpg"
+course "$SRC/KAUST/Coursera 1.pdf"                  "$OUT/cert-michigan-data-collection.jpg"
+course "$SRC/KAUST/Coursera 2.pdf"                  "$OUT/cert-michigan-data-science.jpg"
 
 # Badges and logo used as-is.
 cp "$SRC/CDMP /CDMP badge.png"                              "$OUT/cert-cdmp-badge.png"

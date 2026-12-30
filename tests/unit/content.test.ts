@@ -353,7 +353,7 @@ describe("credentials and contact", () => {
     }
   });
 
-  it("orders the professional certifications before the programmes", () => {
+  it("orders the professional certifications, then the programmes, then the courses", () => {
     expect(credentials.list.map((c) => [c.id, c.category])).toEqual([
       ["aws-saa", "certification"],
       ["aws", "certification"],
@@ -361,6 +361,10 @@ describe("credentials and contact", () => {
       ["apple", "programme"],
       ["sda", "programme"],
       ["mckinsey", "programme"],
+      ["vibe-coding", "course"],
+      ["kaust-ai", "course"],
+      ["michigan-python", "course"],
+      ["michigan-ds", "course"],
     ]);
   });
 

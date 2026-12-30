@@ -85,7 +85,7 @@ describe("arabic content", () => {
         if (m.caption !== undefined) expect(m.caption).toMatch(ARABIC);
       }
     }
-    for (const id of ["aws-saa", "aws", "cdmp", "apple", "sda", "mckinsey"] as const) {
+    for (const id of ["aws-saa", "aws", "cdmp", "apple", "sda", "mckinsey", "vibe-coding", "kaust-ai", "michigan-python", "michigan-ds"] as const) {
       expect(pickCredential(ar, id).name).toBe(pickCredential(siteContent, id).name);
       expect(pickCredential(ar, id).designation).toBe(pickCredential(siteContent, id).designation);
     }

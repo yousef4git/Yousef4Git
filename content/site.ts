@@ -49,13 +49,17 @@ export type NoonProject = {
   flow: Flow | null;
 };
 
-export type CredentialId = "aws-saa" | "aws" | "cdmp" | "apple" | "sda" | "mckinsey";
+export type CredentialId =
+  | "aws-saa" | "aws" | "cdmp"
+  | "apple" | "sda" | "mckinsey"
+  | "vibe-coding" | "kaust-ai" | "michigan-python" | "michigan-ds";
 
 export type Credential = {
   id: CredentialId;
   // A professional certification leads the hero and the Credentials chapter.
   // A programme or bootcamp is listed after them and never dressed as one.
-  category: "certification" | "programme";
+  // Shorter courses follow the programmes in a smaller row.
+  category: "certification" | "programme" | "course";
   img: string;
   name: string;
   designation: string | null;
@@ -365,6 +369,54 @@ const credentials: readonly Credential[] = [
     note: null,
     description: null,
   },
+  {
+    id: "vibe-coding",
+    category: "course",
+    img: "/media/cert-sdaia-vibe-coding.jpg",
+    name: "Vibe Coding",
+    designation: null,
+    issuer: "SDAIA, Saudi Data & AI Authority",
+    year: "2026",
+    href: null,
+    note: null,
+    description: null,
+  },
+  {
+    id: "kaust-ai",
+    category: "course",
+    img: "/media/cert-kaust-intro-ai.jpg",
+    name: "Introduction to Artificial Intelligence",
+    designation: null,
+    issuer: "KAUST Academy",
+    year: "2026",
+    href: null,
+    note: null,
+    description: null,
+  },
+  {
+    id: "michigan-python",
+    category: "course",
+    img: "/media/cert-michigan-data-collection.jpg",
+    name: "Data Collection and Processing with Python",
+    designation: null,
+    issuer: "University of Michigan",
+    year: "2025",
+    href: "https://www.coursera.org/account/accomplishments/verify/A1D0418XLNYD",
+    note: null,
+    description: null,
+  },
+  {
+    id: "michigan-ds",
+    category: "course",
+    img: "/media/cert-michigan-data-science.jpg",
+    name: "Introduction to Data Science in Python",
+    designation: null,
+    issuer: "University of Michigan",
+    year: "2025",
+    href: "https://www.coursera.org/account/accomplishments/verify/FNW0SI05C1RJ",
+    note: null,
+    description: null,
+  },
 ];
 
 export function credentialById(id: CredentialId): Credential {
@@ -587,17 +639,15 @@ export const siteContent = {
     lead: "Credentials supporting my work in AI, data and product delivery.",
     primaryHeading: "Professional certifications",
     programmesHeading: "Selected programmes",
+    coursesHeading: "More certificates",
     educationHeading: "Education",
     // The degree is a plain credential: no graduation date anywhere on the site.
     education: "BSc Computer Science, Imam Muhammad ibn Saud Islamic University (IMSIU)",
     verifyLabel: "View credential",
     list: credentials,
-    alsoLead: "Other certificates:",
+    alsoLead: "Also:",
     also: [
-      "Introduction to AI, KAUST Academy, 2026",
       "Data Science & ML scholarship, KAUST Academy, 2025",
-      "Data courses, University of Michigan, 2025",
-      "Vibe Coding, SDAIA, 2026",
     ],
   },
   footer: {

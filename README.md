@@ -109,8 +109,8 @@ SDA Agentic AI Bootcamp · 7 weeks · selective admission · 2026 · completed
 | 🧠 | Introduction to Artificial Intelligence · 40 hrs | KAUST Academy | 2026 |
 | 🍎 | Apple AI Program *(1 of 66)* | Apple Developer Academy · Tuwaiq | 2025 |
 | 📈 | Data Science & Machine Learning scholarship | KAUST Academy | 2025 |
-| 🐍 | Data Collection & Processing with Python | University of Michigan | 2025 |
-| 📖 | Introduction to Data Science | University of Michigan | 2025 |
+| 🐍 | Data Collection and Processing with Python | University of Michigan | 2025 |
+| 📖 | Introduction to Data Science in Python | University of Michigan | 2025 |
 | 🧭 | McKinsey Forward Program | McKinsey & Company | 2026 |
 
 ---
