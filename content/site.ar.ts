@@ -352,7 +352,7 @@ export const siteContentAr: SiteContent = {
         metrics: [
           {
             value: "525",
-            label: "طالبًا في جلسة البنين"
+            label: "طالبًا حضروا الجلسة"
           },
           {
             value: "88%",

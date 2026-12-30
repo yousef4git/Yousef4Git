@@ -86,7 +86,7 @@ TypeScript, PostgreSQL, Drizzle, Replit. Public site: https://noonai.noon.edu.sa
 I co-created and delivered the boys' AI Week session. We used short
 challenges around image understanding, reading tone and testing code.
 Students tried the tasks, compared their answers with Claude and discussed where
-AI helped or got things wrong. 525 boys attended, based on the attendance record.
+AI helped or got things wrong. 525 attended, based on the attendance record.
 88% of the 365 end-of-session survey respondents gave a positive response. The
 session was the boys' session; the girls' session and the programme artwork were
 other people's work.

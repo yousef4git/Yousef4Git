@@ -271,7 +271,7 @@ const noonProjects: readonly NoonProject[] = [
     ],
     outcomes: [],
     metrics: [
-      { value: "525", label: "boys attended the session" },
+      { value: "525", label: "attended the session" },
       { value: "88%", label: "positive responses in the end-of-session survey" },
     ],
     links: [],
